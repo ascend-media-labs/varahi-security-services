@@ -3,8 +3,6 @@ import {
   Award,
   Clock,
   Dumbbell,
-  FileCheck2,
-  Scale,
   Users,
 } from 'lucide-react';
 import { OPERATIONAL_STANDARDS } from '../data/securityData';
@@ -162,7 +160,7 @@ export default function OperationalStandards() {
 
         {/* Row 2: 04 Certification + 05 Manpower */}
         <Reveal delay={100}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 mb-3.5 sm:mb-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
             {/* 04. Certification */}
             <article className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between card-glow h-full">
               <div>
@@ -223,52 +221,6 @@ export default function OperationalStandards() {
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {OPERATIONAL_STANDARDS.manpower.description}
                 </p>
-              </div>
-            </article>
-          </div>
-        </Reveal>
-
-        {/* Row 3: 06 Statutory & Labour Compliance */}
-        <Reveal delay={140}>
-          <div className="grid grid-cols-1 gap-3.5 sm:gap-4">
-            {/* 06. Statutory & Labour Compliance */}
-            <article className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between card-glow">
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#D58A2B]/15 text-[#D58A2B] flex items-center justify-center shrink-0">
-                    <Scale className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <span className="font-mono text-xs font-semibold text-[#D58A2B] tabular-nums">
-                      06
-                    </span>
-                    <h3 className="font-display font-bold text-lg text-[#172033]">
-                      Statutory & Labour Compliance
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
-                  {OPERATIONAL_STANDARDS.statutoryCompliance.map((item) => (
-                    <div
-                      key={item.code}
-                      className="p-3 sm:p-3.5 rounded-lg bg-white border border-slate-200/90 flex flex-col justify-between subcard-glow"
-                    >
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="font-display font-bold text-sm sm:text-base text-[#172033]">
-                          {item.code}
-                        </span>
-                        <FileCheck2
-                          className="w-4 h-4 text-[#102FAD] shrink-0"
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <p className="text-[11px] sm:text-xs text-slate-500 leading-snug">
-                        {item.detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
               </div>
             </article>
           </div>
