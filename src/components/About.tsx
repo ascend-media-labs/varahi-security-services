@@ -131,7 +131,7 @@ export default function About() {
                 </p>
                 <h2
                   id="about-heading"
-                  className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[32px] text-[#172033] tracking-tight leading-tight mb-2.5"
+                  className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[32px] text-[#112B99] tracking-tight leading-tight mb-2.5"
                 >
                   About VARAHI SECURITY SERVICES
                 </h2>
@@ -152,7 +152,7 @@ export default function About() {
                         <div className="w-8 h-8 rounded-lg bg-[#112B99]/10 text-[#112B99] flex items-center justify-center shrink-0">
                           <Compass className="w-4 h-4" aria-hidden="true" />
                         </div>
-                        <h3 className="font-display font-bold text-base text-[#172033]">
+                        <h3 className="font-display font-bold text-base text-[#112B99]">
                           Our Mission
                         </h3>
                       </div>
@@ -169,7 +169,7 @@ export default function About() {
                         <div className="w-8 h-8 rounded-lg bg-[#F00000]/10 text-[#F00000] flex items-center justify-center shrink-0">
                           <Eye className="w-4 h-4" aria-hidden="true" />
                         </div>
-                        <h3 className="font-display font-bold text-base text-[#172033]">
+                        <h3 className="font-display font-bold text-base text-[#112B99]">
                           Our Vision
                         </h3>
                       </div>
@@ -188,7 +188,7 @@ export default function About() {
                       <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="font-display font-bold text-sm sm:text-base text-[#172033] mb-1">
+                      <h3 className="font-display font-bold text-sm sm:text-base text-[#112B99] mb-1">
                         Why Choose Us?
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">

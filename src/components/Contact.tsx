@@ -220,7 +220,7 @@ export default function Contact() {
           </p>
           <h2
             id="contact-heading"
-            className="font-display font-bold text-xl sm:text-2xl lg:text-[26px] text-[#172033] tracking-tight leading-tight mb-0.5 sm:whitespace-nowrap"
+            className="font-display font-bold text-xl sm:text-2xl lg:text-[26px] text-[#112B99] tracking-tight leading-tight mb-0.5 sm:whitespace-nowrap"
           >
             Request a Security Consultation
           </h2>
@@ -234,7 +234,7 @@ export default function Contact() {
           {/* Left Column: Contact Details, WhatsApp CTA & Map Location */}
           <Reveal direction="left" className="lg:col-span-5 flex flex-col justify-between gap-3">
             <div className="p-3.5 sm:p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3 card-glow">
-              <h3 className="font-display font-bold text-base sm:text-lg text-[#172033]">
+              <h3 className="font-display font-bold text-base sm:text-lg text-[#112B99]">
                 Head Office & Control Desk
               </h3>
 
@@ -397,7 +397,7 @@ export default function Contact() {
           <Reveal direction="right" delay={80} className="lg:col-span-7">
             <div className="h-full p-4 sm:p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 card-glow flex flex-col justify-between">
               <div>
-                <h3 className="font-display font-bold text-base sm:text-lg text-[#172033] mb-0.5">
+                <h3 className="font-display font-bold text-base sm:text-lg text-[#112B99] mb-0.5">
                   Send an Inquiry
                 </h3>
                 <p className="text-xs sm:text-[13px] text-slate-600 mb-3">

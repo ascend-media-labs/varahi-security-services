@@ -47,7 +47,7 @@ export default function WhyChooseUs() {
           </p>
           <h2
             id="why-choose-heading"
-            className="font-display font-bold text-xl sm:text-2xl lg:text-[30px] text-[#172033] tracking-tight mb-1 md:whitespace-nowrap"
+            className="font-display font-bold text-xl sm:text-2xl lg:text-[30px] text-[#112B99] tracking-tight mb-1 md:whitespace-nowrap"
           >
             Why Clients Trust VARAHI SECURITY SERVICES
           </h2>
@@ -77,7 +77,7 @@ export default function WhyChooseUs() {
                 </span>
               </div>
 
-              <h3 className="font-display font-bold text-[15px] xl:text-base text-[#172033] mb-2 leading-snug lg:whitespace-nowrap truncate">
+              <h3 className="font-display font-bold text-[15px] xl:text-base text-[#112B99] mb-2 leading-snug lg:whitespace-nowrap truncate">
                 {item.title}
               </h3>
 

@@ -61,7 +61,7 @@ export default function Gallery() {
           </p>
           <h2
             id="gallery-heading"
-            className="font-display font-bold text-2xl sm:text-3xl lg:text-[32px] text-[#172033] tracking-tight mb-1 sm:whitespace-nowrap"
+            className="font-display font-bold text-2xl sm:text-3xl lg:text-[32px] text-[#112B99] tracking-tight mb-1 sm:whitespace-nowrap"
           >
             Security Operations Gallery
           </h2>

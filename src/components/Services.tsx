@@ -100,7 +100,7 @@ export default function Services({ onNavigate }: ServicesProps) {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-1.5">
             <h2
               id="services-heading"
-              className="font-display font-bold text-2xl sm:text-3xl lg:text-[32px] text-[#172033] tracking-tight sm:whitespace-nowrap"
+              className="font-display font-bold text-2xl sm:text-3xl lg:text-[32px] text-[#112B99] tracking-tight sm:whitespace-nowrap"
             >
               Security Services & Site Records
             </h2>
@@ -176,7 +176,7 @@ export default function Services({ onNavigate }: ServicesProps) {
                       <span>{service.category}</span>
                     </div>
 
-                    <h3 className="font-display font-bold text-[15.5px] xl:text-base text-[#172033] mb-2 group-hover:text-[#112B99] transition-colors whitespace-nowrap truncate">
+                    <h3 className="font-display font-bold text-[15.5px] xl:text-base text-[#112B99] mb-2 group-hover:text-[#F00000] transition-colors whitespace-nowrap truncate">
                       {service.title}
                     </h3>
 

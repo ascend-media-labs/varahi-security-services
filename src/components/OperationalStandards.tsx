@@ -22,7 +22,7 @@ export default function OperationalStandards() {
           </p>
           <h2
             id="operations-standards-heading"
-            className="font-display font-bold text-xl sm:text-2xl lg:text-[30px] text-[#172033] tracking-tight mb-1 md:whitespace-nowrap"
+            className="font-display font-bold text-xl sm:text-2xl lg:text-[30px] text-[#112B99] tracking-tight mb-1 md:whitespace-nowrap"
           >
             Training, Duty Structure & Statutory Compliance
           </h2>
@@ -45,7 +45,7 @@ export default function OperationalStandards() {
                     <span className="font-mono text-xs font-bold text-[#F00000] tabular-nums">
                       01
                     </span>
-                    <h3 className="font-display font-bold text-lg text-[#172033] leading-snug">
+                    <h3 className="font-display font-bold text-lg text-[#112B99] leading-snug">
                       Training Program
                     </h3>
                   </div>
@@ -85,7 +85,7 @@ export default function OperationalStandards() {
                     <span className="font-mono text-xs font-bold text-[#112B99] tabular-nums">
                       02
                     </span>
-                    <h3 className="font-display font-bold text-lg text-[#172033] leading-snug">
+                    <h3 className="font-display font-bold text-lg text-[#112B99] leading-snug">
                       Duty & Working Hours
                     </h3>
                   </div>
@@ -122,7 +122,7 @@ export default function OperationalStandards() {
                     <span className="font-mono text-xs font-bold text-[#F00000] tabular-nums">
                       03
                     </span>
-                    <h3 className="font-display font-bold text-lg text-[#172033] leading-snug">
+                    <h3 className="font-display font-bold text-lg text-[#112B99] leading-snug">
                       Physical Activities
                     </h3>
                   </div>
@@ -172,7 +172,7 @@ export default function OperationalStandards() {
                     <span className="font-mono text-xs font-bold text-[#112B99] tabular-nums">
                       04
                     </span>
-                    <h3 className="font-display font-bold text-lg text-[#172033]">
+                    <h3 className="font-display font-bold text-lg text-[#112B99]">
                       Certification
                     </h3>
                   </div>
@@ -207,7 +207,7 @@ export default function OperationalStandards() {
                     <span className="font-mono text-xs font-bold text-[#F00000] tabular-nums">
                       05
                     </span>
-                    <h3 className="font-display font-bold text-lg text-[#172033]">
+                    <h3 className="font-display font-bold text-lg text-[#112B99]">
                       Manpower & Relievers
                     </h3>
                   </div>
