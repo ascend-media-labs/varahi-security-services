@@ -81,7 +81,7 @@ export default function HeroCarousel({ onNavigate }: HeroCarouselProps) {
       {/* Hero Foreground Copy (Vertically Centered in Viewport) */}
       <div className="relative z-20 w-full px-4 sm:px-5 md:px-6 lg:px-8 xl:px-10 my-auto py-8 sm:py-10">
         <div>
-          <div className="flex items-center gap-3 text-xs sm:text-sm font-medium text-[#D58A2B] tracking-wide mb-3 whitespace-nowrap animate-hero-item">
+          <div className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#F00000] tracking-wide mb-3 whitespace-nowrap animate-hero-item">
             <span>VARAHI SECURITY SERVICES</span>
             <span aria-hidden="true" className="text-white/40">
               /
@@ -183,7 +183,7 @@ export default function HeroCarousel({ onNavigate }: HeroCarouselProps) {
               type="button"
               onClick={goToPrev}
               aria-label="Previous security showcase slide"
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#172033]/75 hover:bg-[#102FAD] border border-white/20 text-white flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-white"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#172033]/75 hover:bg-[#112B99] hover:border-[#F00000]/60 border border-white/20 text-white flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-white"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -191,7 +191,7 @@ export default function HeroCarousel({ onNavigate }: HeroCarouselProps) {
               type="button"
               onClick={goToNext}
               aria-label="Next security showcase slide"
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#172033]/75 hover:bg-[#102FAD] border border-white/20 text-white flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-white"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#172033]/75 hover:bg-[#112B99] hover:border-[#F00000]/60 border border-white/20 text-white flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-white"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>

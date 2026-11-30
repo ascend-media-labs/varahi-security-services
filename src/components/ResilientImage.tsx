@@ -25,8 +25,8 @@ export default function ResilientImage({
         aria-label={alt}
         className={`flex flex-col items-center justify-center bg-slate-900 text-white p-6 text-center ${className}`}
       >
-        <div className="w-12 h-12 rounded-lg bg-[#102FAD]/30 border border-[#D58A2B]/40 flex items-center justify-center mb-3">
-          <Shield className="w-6 h-6 text-[#D58A2B]" aria-hidden="true" />
+        <div className="w-12 h-12 rounded-lg bg-[#112B99]/30 border border-[#F00000]/40 flex items-center justify-center mb-3">
+          <Shield className="w-6 h-6 text-[#F00000]" aria-hidden="true" />
         </div>
         <p className="text-sm font-semibold tracking-tight text-white">
           {fallbackTitle}

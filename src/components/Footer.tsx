@@ -37,16 +37,16 @@ const FOOTER_SERVICES: FooterServiceItem[] = [
 export default function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="relative bg-[#131B2E] text-slate-300 overflow-hidden">
-      {/* Precision Tri-Color Crest Strip */}
+      {/* Precision Dual-Color Brand Strip */}
       <div
         aria-hidden="true"
-        className="h-[3px] w-full bg-gradient-to-r from-[#102FAD] via-[#D58A2B] to-[#F00000]"
+        className="h-[3px] w-full bg-gradient-to-r from-[#112B99] to-[#F00000]"
       />
 
       {/* Subtle Ambient Architectural Depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,47,173,0.22),transparent_48%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(17,43,153,0.25),transparent_48%)]"
       />
 
       <div className="relative z-10 w-full px-4 sm:px-5 md:px-6 lg:px-8 xl:px-10 pt-4 sm:pt-5 pb-4">
@@ -54,7 +54,7 @@ export default function Footer({ onNavigate }: FooterProps) {
         <Reveal>
           <div className="mb-4 sm:mb-5 px-4 py-3.5 sm:px-5 sm:py-4 rounded-xl bg-[#1A243B]/90 border border-white/10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3 card-glow-dark">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold text-[#D58A2B] tracking-wide mb-0.5">
+            <p className="text-[11px] font-semibold text-[#F00000] tracking-wide mb-0.5">
               24/7 Security Operations & Rapid Deployment
             </p>
             <h2 className="font-display font-bold text-base sm:text-lg text-white tracking-tight">
@@ -371,7 +371,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             © 2026 VARAHI SECURITY SERVICES. All Rights Reserved.
           </p>
           <div className="flex items-center gap-4">
-            <p className="text-center sm:text-right font-medium text-[#D58A2B]">
+            <p className="text-center sm:text-right font-semibold text-[#F00000]">
               Your Safety, Our Responsibility.
             </p>
             <button
@@ -381,7 +381,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               aria-label="Scroll to top of page"
             >
               <span>Back to Top</span>
-              <ChevronUp className="w-3.5 h-3.5 text-[#D58A2B]" aria-hidden="true" />
+              <ChevronUp className="w-3.5 h-3.5 text-[#F00000]" aria-hidden="true" />
             </button>
           </div>
         </div>

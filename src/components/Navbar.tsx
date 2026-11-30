@@ -123,7 +123,7 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 bg-[#F8FAFC] text-[#172033] hover:border-[#102FAD]/40 hover:text-[#102FAD] transition-colors focus-visible:outline-2 focus-visible:outline-[#102FAD]"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 bg-[#F8FAFC] text-[#172033] hover:border-[#112B99]/40 hover:text-[#112B99] transition-colors focus-visible:outline-2 focus-visible:outline-[#112B99]"
           >
             {mobileOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -161,7 +161,7 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex items-center justify-between px-3.5 py-3 rounded-lg text-sm transition-colors ${
                     isActive
-                      ? 'bg-[#102FAD]/8 text-[#102FAD] font-bold'
+                      ? 'bg-[#112B99]/10 text-[#112B99] font-bold'
                       : 'text-[#172033] font-medium hover:bg-slate-50'
                   }`}
                 >
@@ -169,7 +169,7 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="w-5 h-0.5 rounded-full bg-gradient-to-r from-[#102FAD] to-[#F00000]"
+                      className="w-5 h-0.5 rounded-full bg-gradient-to-r from-[#112B99] to-[#F00000]"
                     />
                   )}
                 </a>

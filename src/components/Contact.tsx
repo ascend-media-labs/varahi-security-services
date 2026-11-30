@@ -485,7 +485,7 @@ export default function Contact() {
                               ? 'border-[#F00000] focus:ring-[#F00000]/20'
                               : isFieldValid('name')
                                 ? 'border-emerald-500 focus:border-emerald-600 focus:ring-emerald-500/15'
-                                : 'border-slate-300 focus:border-[#102FAD] focus:ring-[#102FAD]/15'
+                                : 'border-slate-300 focus:border-[#112B99] focus:ring-[#112B99]/15'
                           }`}
                         />
                         {isFieldValid('name') && (
@@ -534,7 +534,7 @@ export default function Contact() {
                               ? 'border-[#F00000] focus:ring-[#F00000]/20'
                               : isFieldValid('phone')
                                 ? 'border-emerald-500 focus:border-emerald-600 focus:ring-emerald-500/15'
-                                : 'border-slate-300 focus:border-[#102FAD] focus:ring-[#102FAD]/15'
+                                : 'border-slate-300 focus:border-[#112B99] focus:ring-[#112B99]/15'
                           }`}
                         />
                         {isFieldValid('phone') && (
@@ -584,7 +584,7 @@ export default function Contact() {
                               ? 'border-[#F00000] focus:ring-[#F00000]/20'
                               : isFieldValid('email')
                                 ? 'border-emerald-500 focus:border-emerald-600 focus:ring-emerald-500/15'
-                                : 'border-slate-300 focus:border-[#102FAD] focus:ring-[#102FAD]/15'
+                                : 'border-slate-300 focus:border-[#112B99] focus:ring-[#112B99]/15'
                           }`}
                         />
                         {isFieldValid('email') && (
@@ -677,7 +677,7 @@ export default function Contact() {
                           ? 'border-[#F00000] focus:ring-[#F00000]/20'
                           : isFieldValid('message')
                             ? 'border-emerald-500 focus:border-emerald-600 focus:ring-emerald-500/15'
-                            : 'border-slate-300 focus:border-[#102FAD] focus:ring-[#102FAD]/15'
+                            : 'border-slate-300 focus:border-[#112B99] focus:ring-[#112B99]/15'
                       }`}
                     />
                     {errors.message && (
