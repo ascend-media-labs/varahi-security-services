@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowRight,
   Briefcase,
   Building2,
   ClipboardCheck,
@@ -56,13 +55,9 @@ function ServiceIcon({ name }: { name: ServiceItem['iconName'] }) {
 
 interface ServicesProps {
   onNavigate?: (id: string, targetId?: string) => void;
-  showMoreButton?: boolean;
 }
 
-export default function Services({
-  onNavigate,
-  showMoreButton = false,
-}: ServicesProps) {
+export default function Services({ onNavigate }: ServicesProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<ServiceCategory>('All');
 
@@ -193,23 +188,6 @@ export default function Services({
               </Reveal>
             ))}
           </div>
-        )}
-
-        {/* Show More Button (Only on Home View) */}
-        {showMoreButton && (
-          <Reveal delay={150} className="mt-7 sm:mt-9 flex justify-center">
-            <button
-              type="button"
-              onClick={() => onNavigate?.('services')}
-              className="inline-flex items-center gap-2.5 px-7 py-3 rounded-xl bg-[#102FAD] hover:bg-[#0c2486] text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all duration-200 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102FAD] cursor-pointer"
-            >
-              <span>Show More</span>
-              <ArrowRight
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </button>
-          </Reveal>
         )}
       </div>
     </section>

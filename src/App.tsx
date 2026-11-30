@@ -87,7 +87,8 @@ export default function App() {
             <>
               <HeroCarousel onNavigate={navigateTo} />
               <About />
-              <Services onNavigate={navigateTo} showMoreButton={true} />
+              <Services onNavigate={navigateTo} />
+              <OperationalStandards />
               <Gallery />
               <WhyChooseUs />
               <Contact />
@@ -98,7 +99,7 @@ export default function App() {
 
           {activeView === 'services' && (
             <>
-              <Services onNavigate={navigateTo} showMoreButton={false} />
+              <Services onNavigate={navigateTo} />
               <OperationalStandards />
             </>
           )}
