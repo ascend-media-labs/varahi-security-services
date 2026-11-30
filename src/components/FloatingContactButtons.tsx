@@ -36,7 +36,7 @@ export default function FloatingContactButtons() {
         href={CONTACT_INFO.phoneHref}
         aria-label={`Call ${CONTACT_INFO.phoneDisplay}`}
         title={`Call ${CONTACT_INFO.phoneDisplay}`}
-        className="w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full bg-[#102FAD] hover:bg-[#F00000] text-white border border-white/20 shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:scale-105 transition-all duration-200 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102FAD]"
+        className="w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full bg-[#112B99] hover:bg-[#F00000] text-white border border-white/20 shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:scale-105 transition-all duration-200 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112B99]"
       >
         <Phone className="w-5 h-5 sm:w-[22px] sm:h-[22px]" aria-hidden="true" />
       </a>

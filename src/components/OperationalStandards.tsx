@@ -42,7 +42,7 @@ export default function OperationalStandards() {
                     <Dumbbell className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="font-mono text-xs font-semibold text-[#D58A2B] tabular-nums">
+                    <span className="font-mono text-xs font-bold text-[#F00000] tabular-nums">
                       01
                     </span>
                     <h3 className="font-display font-bold text-lg text-[#172033] leading-snug">
@@ -61,7 +61,7 @@ export default function OperationalStandards() {
                       key={item}
                       className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white border border-slate-200/90 text-xs sm:text-sm font-medium text-[#172033] subcard-glow"
                     >
-                      <span className="font-mono text-xs font-semibold text-[#102FAD] tabular-nums shrink-0">
+                      <span className="font-mono text-xs font-semibold text-[#112B99] tabular-nums shrink-0">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span className="text-slate-300" aria-hidden="true">
@@ -78,11 +78,11 @@ export default function OperationalStandards() {
             <article className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between card-glow h-full">
               <div>
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#102FAD]/10 text-[#102FAD] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#112B99]/10 text-[#112B99] flex items-center justify-center shrink-0">
                     <Clock className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="font-mono text-xs font-semibold text-[#D58A2B] tabular-nums">
+                    <span className="font-mono text-xs font-bold text-[#112B99] tabular-nums">
                       02
                     </span>
                     <h3 className="font-display font-bold text-lg text-[#172033] leading-snug">
@@ -119,7 +119,7 @@ export default function OperationalStandards() {
                     <Activity className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="font-mono text-xs font-semibold text-[#D58A2B] tabular-nums">
+                    <span className="font-mono text-xs font-bold text-[#F00000] tabular-nums">
                       03
                     </span>
                     <h3 className="font-display font-bold text-lg text-[#172033] leading-snug">
@@ -138,7 +138,7 @@ export default function OperationalStandards() {
                       key={item.activity}
                       className="flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-white border border-slate-200/90 text-xs sm:text-sm subcard-glow"
                     >
-                      <span className="font-mono font-semibold text-[#102FAD] tabular-nums">
+                      <span className="font-mono font-semibold text-[#112B99] tabular-nums">
                         {item.stage}
                       </span>
                       <span
@@ -165,11 +165,11 @@ export default function OperationalStandards() {
             <article className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between card-glow h-full">
               <div>
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#D58A2B]/15 text-[#D58A2B] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#112B99]/10 text-[#112B99] flex items-center justify-center shrink-0">
                     <Award className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="font-mono text-xs font-semibold text-[#D58A2B] tabular-nums">
+                    <span className="font-mono text-xs font-bold text-[#112B99] tabular-nums">
                       04
                     </span>
                     <h3 className="font-display font-bold text-lg text-[#172033]">
@@ -179,7 +179,7 @@ export default function OperationalStandards() {
                 </div>
 
                 <div className="px-4 py-3 rounded-lg bg-white border border-slate-200/90 mb-3 flex items-center justify-between gap-2 subcard-glow">
-                  <span className="font-mono text-base sm:text-lg font-bold text-[#102FAD] tabular-nums">
+                  <span className="font-mono text-base sm:text-lg font-bold text-[#112B99] tabular-nums">
                     {OPERATIONAL_STANDARDS.certification.duration}
                   </span>
                   <span className="text-slate-400 font-semibold" aria-hidden="true">
@@ -200,11 +200,11 @@ export default function OperationalStandards() {
             <article className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between card-glow h-full">
               <div>
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#102FAD]/10 text-[#102FAD] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#F00000]/10 text-[#F00000] flex items-center justify-center shrink-0">
                     <Users className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="font-mono text-xs font-semibold text-[#D58A2B] tabular-nums">
+                    <span className="font-mono text-xs font-bold text-[#F00000] tabular-nums">
                       05
                     </span>
                     <h3 className="font-display font-bold text-lg text-[#172033]">
@@ -214,7 +214,7 @@ export default function OperationalStandards() {
                 </div>
 
                 <div className="px-4 py-3 rounded-lg bg-white border border-slate-200/90 mb-3 subcard-glow">
-                  <p className="font-display font-bold text-base sm:text-lg text-[#102FAD] tabular-nums">
+                  <p className="font-display font-bold text-base sm:text-lg text-[#F00000] tabular-nums">
                     {OPERATIONAL_STANDARDS.manpower.highlight}
                   </p>
                 </div>

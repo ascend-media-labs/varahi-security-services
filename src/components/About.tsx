@@ -111,7 +111,7 @@ export default function About() {
               />
               <div className="relative z-10 p-4 sm:p-5 flex items-center justify-between text-white">
                 <div>
-                  <p className="text-xs font-semibold text-[#D58A2B] tracking-wide mb-0.5">
+                  <p className="text-xs font-semibold text-[#F00000] tracking-wide mb-0.5">
                     Complete Guarding & Electronic Surveillance
                   </p>
                   <p className="text-sm sm:text-base font-bold">
@@ -149,7 +149,7 @@ export default function About() {
                   <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 card-glow flex flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-2.5 mb-2">
-                        <div className="w-8 h-8 rounded-lg bg-[#102FAD]/10 text-[#102FAD] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#112B99]/10 text-[#112B99] flex items-center justify-center shrink-0">
                           <Compass className="w-4 h-4" aria-hidden="true" />
                         </div>
                         <h3 className="font-display font-bold text-base text-[#172033]">
@@ -166,7 +166,7 @@ export default function About() {
                   <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 card-glow flex flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-2.5 mb-2">
-                        <div className="w-8 h-8 rounded-lg bg-[#D58A2B]/15 text-[#D58A2B] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#F00000]/10 text-[#F00000] flex items-center justify-center shrink-0">
                           <Eye className="w-4 h-4" aria-hidden="true" />
                         </div>
                         <h3 className="font-display font-bold text-base text-[#172033]">
@@ -184,7 +184,7 @@ export default function About() {
                 {/* Why Choose Us Summary */}
                 <div className="pt-3.5 border-t border-slate-200">
                   <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#F00000]/10 text-[#F00000] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#112B99]/10 text-[#112B99] flex items-center justify-center shrink-0 mt-0.5">
                       <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <div>
@@ -215,7 +215,7 @@ export default function About() {
                 key={item.label}
                 className="px-4 py-3 sm:py-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between card-glow"
               >
-                <p className="font-mono text-xl sm:text-2xl font-bold text-[#102FAD] tabular-nums mb-0.5">
+                <p className="font-mono text-xl sm:text-2xl font-bold text-[#112B99] tabular-nums mb-0.5">
                   <AnimatedMetric
                     target={item.target}
                     suffix={item.suffix}

@@ -28,9 +28,9 @@ function StrengthIcon({ name }: { name: StrengthItem['iconName'] }) {
 }
 
 const ACCENT_STYLES: Record<StrengthItem['accentColor'], string> = {
-  blue: 'bg-[#102FAD]/10 text-[#102FAD]',
+  blue: 'bg-[#112B99]/10 text-[#112B99]',
   red: 'bg-[#F00000]/10 text-[#F00000]',
-  gold: 'bg-[#D58A2B]/15 text-[#D58A2B]',
+  gold: 'bg-[#112B99]/10 text-[#112B99]',
 };
 
 export default function WhyChooseUs() {

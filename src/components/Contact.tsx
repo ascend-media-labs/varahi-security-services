@@ -218,7 +218,7 @@ export default function Contact() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                 <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#102FAD]/10 text-[#102FAD] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#112B99]/10 text-[#112B99] flex items-center justify-center shrink-0">
                     <MapPin className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
@@ -244,7 +244,7 @@ export default function Contact() {
                     </p>
                     <a
                       href={CONTACT_INFO.phoneHref}
-                      className="font-mono text-xs sm:text-[13px] font-semibold text-[#172033] hover:text-[#102FAD] transition-colors"
+                      className="font-mono text-xs sm:text-[13px] font-semibold text-[#172033] hover:text-[#112B99] transition-colors"
                     >
                       {CONTACT_INFO.phoneDisplay}
                     </a>
@@ -252,7 +252,7 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#D58A2B]/15 text-[#D58A2B] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#112B99]/10 text-[#112B99] flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
@@ -261,7 +261,7 @@ export default function Contact() {
                     </p>
                     <a
                       href={`mailto:${CONTACT_INFO.email}`}
-                      className="text-xs font-medium text-[#172033] hover:text-[#102FAD] transition-colors break-all leading-snug block"
+                      className="text-xs font-medium text-[#172033] hover:text-[#112B99] transition-colors break-all leading-snug block"
                     >
                       {CONTACT_INFO.email}
                     </a>
@@ -288,9 +288,9 @@ export default function Contact() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#102FAD] hover:bg-[#0D258A] rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102FAD]"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#112B99] hover:bg-[#0D2278] rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112B99]"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#D58A2B]" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4 text-white" aria-hidden="true" />
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>
@@ -336,7 +336,7 @@ export default function Contact() {
                 </svg>
 
                 <div className="relative z-10 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-[#102FAD] bg-white/95 px-2.5 py-1 rounded-md border border-slate-200">
+                  <span className="text-[11px] font-semibold text-[#112B99] bg-white/95 px-2.5 py-1 rounded-md border border-slate-200">
                     Google Maps Location Placeholder
                   </span>
                 </div>
@@ -586,7 +586,7 @@ export default function Contact() {
                         onBlur={() => handleFieldBlur('service')}
                         aria-invalid={Boolean(errors.service)}
                         aria-describedby={errors.service ? 'contact-service-error' : undefined}
-                        className="w-full px-3 py-2 text-xs sm:text-sm bg-white rounded-lg border border-slate-300 text-[#172033] focus:outline-none focus:border-[#102FAD] focus:ring-2 focus:ring-[#102FAD]/15 transition-colors"
+                        className="w-full px-3 py-2 text-xs sm:text-sm bg-white rounded-lg border border-slate-300 text-[#172033] focus:outline-none focus:border-[#112B99] focus:ring-2 focus:ring-[#112B99]/15 transition-colors"
                       >
                         {SERVICE_OPTIONS.map((serviceTitle) => (
                           <option key={serviceTitle} value={serviceTitle}>
@@ -663,7 +663,7 @@ export default function Contact() {
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#F00000] hover:bg-[#D10000] rounded-lg shadow-xs transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102FAD]"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#F00000] hover:bg-[#D10000] rounded-lg shadow-xs transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112B99]"
                     >
                       <Send className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Submit Inquiry</span>

@@ -131,7 +131,7 @@ export default function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                 e.preventDefault();
                 onNavigate('contact');
               }}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#102FAD]/85 hover:bg-[#102FAD] border border-white/25 rounded-lg hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#112B99] hover:bg-[#0D2278] border border-white/25 rounded-lg shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Phone className="w-4 h-4 text-[#D58A2B]" aria-hidden="true" />
               <span>Contact Us</span>

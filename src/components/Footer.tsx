@@ -67,7 +67,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               href={CONTACT_INFO.phoneHref}
               className="inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-white/8 hover:bg-white/14 border border-white/15 rounded-lg transition-colors whitespace-nowrap"
             >
-              <Phone className="w-3.5 h-3.5 text-[#D58A2B]" aria-hidden="true" />
+              <Phone className="w-3.5 h-3.5 text-[#F00000]" aria-hidden="true" />
               <span className="tabular-nums">{CONTACT_INFO.phoneDisplay}</span>
             </a>
 
@@ -97,7 +97,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                 e.preventDefault();
                 onNavigate('home');
               }}
-              className="inline-flex items-center bg-white rounded-lg p-1.5 border border-[#D58A2B]/35 shadow-sm mb-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center bg-white rounded-lg p-1.5 border border-[#112B99]/30 shadow-sm mb-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <img
                 src={BRAND_LOGO_URL}
@@ -114,7 +114,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             </p>
             <div className="inline-flex items-center gap-2 text-[11px] font-medium text-slate-200 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1.5">
               <ShieldCheck
-                className="w-3.5 h-3.5 text-[#D58A2B] shrink-0"
+                className="w-3.5 h-3.5 text-[#F00000] shrink-0"
                 aria-hidden="true"
               />
               <span>Vetted Guards · 24/7 Field Supervision</span>
@@ -128,7 +128,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             </h3>
             <div
               aria-hidden="true"
-              className="w-7 h-0.5 rounded-full bg-[#D58A2B] mb-2.5"
+              className="w-7 h-0.5 rounded-full bg-[#112B99] mb-2.5"
             />
             <ul className="space-y-1.5">
               {NAV_ITEMS.map((item) => (
@@ -142,7 +142,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                     className="group inline-flex items-center gap-1.5 text-[13px] text-slate-300 hover:text-white transition-colors"
                   >
                     <ChevronRight
-                      className="w-3.5 h-3.5 text-[#D58A2B] transition-transform duration-150 group-hover:translate-x-0.5"
+                      className="w-3.5 h-3.5 text-[#112B99] transition-transform duration-150 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                     <span>{item.label}</span>
@@ -173,7 +173,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                     className="group inline-flex items-center gap-1.5 text-[13px] text-slate-300 hover:text-white transition-colors"
                   >
                     <ChevronRight
-                      className="w-3.5 h-3.5 text-[#D58A2B] transition-transform duration-150 group-hover:translate-x-0.5"
+                      className="w-3.5 h-3.5 text-[#F00000] transition-transform duration-150 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                     <span>{service.name}</span>
@@ -190,11 +190,11 @@ export default function Footer({ onNavigate }: FooterProps) {
             </h3>
             <div
               aria-hidden="true"
-              className="w-7 h-0.5 rounded-full bg-[#102FAD] mb-2.5"
+              className="w-7 h-0.5 rounded-full bg-[#112B99] mb-2.5"
             />
             <ul className="space-y-2 text-[13px]">
               <li className="flex items-start gap-2.5">
-                <div className="w-7 h-7 rounded-md bg-[#102FAD]/40 border border-white/10 text-[#D58A2B] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-7 h-7 rounded-md bg-[#112B99]/40 border border-white/10 text-[#F00000] flex items-center justify-center shrink-0 mt-0.5">
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>
                 <div>
@@ -203,7 +203,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                   </span>
                   <a
                     href={CONTACT_INFO.phoneHref}
-                    className="font-medium text-white hover:text-[#D58A2B] transition-colors tabular-nums"
+                    className="font-medium text-white hover:text-[#F00000] transition-colors tabular-nums"
                   >
                     {CONTACT_INFO.phoneDisplay}
                   </a>
@@ -211,7 +211,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               </li>
 
               <li className="flex items-start gap-2.5">
-                <div className="w-7 h-7 rounded-md bg-[#102FAD]/40 border border-white/10 text-[#D58A2B] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-7 h-7 rounded-md bg-[#112B99]/40 border border-white/10 text-[#F00000] flex items-center justify-center shrink-0 mt-0.5">
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
@@ -228,7 +228,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               </li>
 
               <li className="flex items-start gap-2.5">
-                <div className="w-7 h-7 rounded-md bg-[#102FAD]/40 border border-white/10 text-[#D58A2B] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-7 h-7 rounded-md bg-[#112B99]/40 border border-white/10 text-[#F00000] flex items-center justify-center shrink-0 mt-0.5">
                   <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>
                 <div>
@@ -242,7 +242,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                     className="text-slate-300/90 hover:text-white transition-colors leading-snug block group"
                   >
                     <span>{CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2}</span>
-                    <span className="block text-[10.5px] text-[#D58A2B] group-hover:underline mt-0.5">
+                    <span className="block text-[10.5px] text-[#F00000] group-hover:underline mt-0.5">
                       View on Google Maps →
                     </span>
                   </a>

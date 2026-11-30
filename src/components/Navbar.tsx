@@ -29,14 +29,14 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
     <header
       className={`sticky top-0 z-40 w-full transition-all duration-200 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-[0_12px_32px_-12px_rgba(23,32,51,0.16)] border-b border-[#D58A2B]/30'
+          ? 'bg-white/95 backdrop-blur-md shadow-[0_12px_32px_-12px_rgba(17,43,153,0.12)] border-b border-[#112B99]/20'
           : 'bg-white/98 backdrop-blur-xs shadow-[0_4px_16px_-8px_rgba(23,32,51,0.08)] border-b border-slate-200/90'
       }`}
     >
-      {/* Precision Tri-Color Brand Crest Strip */}
+      {/* Precision Dual-Color Brand Strip */}
       <div
         aria-hidden="true"
-        className="h-[3px] w-full bg-gradient-to-r from-[#102FAD] via-[#D58A2B] to-[#F00000]"
+        className="h-[3px] w-full bg-gradient-to-r from-[#112B99] to-[#F00000]"
       />
 
       <div className="w-full px-3 sm:px-5 md:px-6 lg:px-8 xl:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-2 md:gap-4 lg:gap-6">
@@ -47,7 +47,7 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
             e.preventDefault();
             handleLinkClick('home');
           }}
-          className="group flex items-center gap-2 sm:gap-2.5 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102FAD] rounded-lg"
+          className="group flex items-center gap-2 sm:gap-2.5 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#112B99] rounded-lg"
         >
           <div className="p-0.5 sm:p-1 rounded-lg bg-white border border-slate-200/90 shadow-2xs transition-transform duration-200 group-hover:scale-[1.03]">
             <img
@@ -57,7 +57,7 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
             />
           </div>
           <span className="font-display font-extrabold text-[12.5px] sm:text-sm md:text-[13px] lg:text-[15.5px] xl:text-[17px] tracking-tight whitespace-nowrap">
-            <span className="text-[#172033] group-hover:text-[#102FAD] transition-colors">
+            <span className="text-[#172033] group-hover:text-[#112B99] transition-colors">
               VARAHI SECURITY{' '}
             </span>
             <span className="text-gradient-red-animated">SERVICES</span>
@@ -80,10 +80,10 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
                   handleLinkClick(item.id);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`group relative py-1.5 text-[12.5px] lg:text-[13.5px] xl:text-[14px] tracking-[0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102FAD] ${
+                className={`group relative py-1.5 text-[12.5px] lg:text-[13.5px] xl:text-[14px] tracking-[0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#112B99] ${
                   isActive
-                    ? 'text-[#102FAD] font-bold'
-                    : 'text-[#172033]/80 font-semibold hover:text-[#102FAD]'
+                    ? 'text-[#112B99] font-bold'
+                    : 'text-[#172033]/80 font-semibold hover:text-[#112B99]'
                 }`}
               >
                 <span>{item.label}</span>
@@ -91,7 +91,7 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
                   aria-hidden="true"
                   className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full transition-transform duration-200 origin-center ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#102FAD] via-[#D58A2B] to-[#F00000] scale-x-100'
+                      ? 'bg-gradient-to-r from-[#112B99] to-[#F00000] scale-x-100'
                       : 'bg-[#F00000] scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
@@ -108,11 +108,11 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
               e.preventDefault();
               handleLinkClick('contact');
             }}
-            className="hidden md:inline-flex items-center justify-center gap-1.5 px-3.5 lg:px-5 py-2 lg:py-2.5 text-[12.5px] lg:text-sm font-semibold text-white bg-[#102FAD] hover:bg-[#F00000] rounded-lg border border-[#D58A2B]/45 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102FAD]"
+            className="hidden md:inline-flex items-center justify-center gap-1.5 px-3.5 lg:px-5 py-2 lg:py-2.5 text-[12.5px] lg:text-sm font-semibold text-white bg-[#112B99] hover:bg-[#F00000] rounded-lg border border-white/20 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112B99]"
           >
             <span>Contact Us</span>
             <ArrowUpRight
-              className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#D58A2B] transition-colors"
+              className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-white transition-colors"
               aria-hidden="true"
             />
           </a>
@@ -180,9 +180,9 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
           <div className="pt-3 flex flex-col gap-2.5">
             <a
               href={CONTACT_INFO.phoneHref}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-mono font-medium text-[#172033] bg-[#F8FAFC] border border-slate-200 rounded-lg"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-mono font-medium text-[#172033] bg-[#F8FAFC] border border-slate-200 rounded-lg hover:text-[#112B99]"
             >
-              <Phone className="w-4 h-4 text-[#D58A2B]" aria-hidden="true" />
+              <Phone className="w-4 h-4 text-[#112B99]" aria-hidden="true" />
               <span>{CONTACT_INFO.phoneDisplay}</span>
             </a>
 
@@ -192,10 +192,10 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 e.preventDefault();
                 handleLinkClick('contact');
               }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#102FAD] hover:bg-[#F00000] rounded-lg border border-[#D58A2B]/40 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#112B99] hover:bg-[#F00000] rounded-lg border border-white/20 transition-colors"
             >
               <span>Contact Us</span>
-              <ArrowUpRight className="w-4 h-4 text-[#D58A2B]" aria-hidden="true" />
+              <ArrowUpRight className="w-4 h-4 text-white" aria-hidden="true" />
             </a>
           </div>
         </nav>

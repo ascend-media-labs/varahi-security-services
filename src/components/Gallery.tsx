@@ -80,7 +80,7 @@ export default function Gallery() {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`View ${item.title} in full screen`}
-                className="group relative w-full text-left rounded-xl overflow-hidden border border-slate-200 bg-slate-900 card-glow-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102FAD]"
+                className="group relative w-full text-left rounded-xl overflow-hidden border border-slate-200 bg-slate-900 card-glow-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112B99]"
               >
               <div className="aspect-[4/3] w-full overflow-hidden">
                 <ResilientImage
@@ -99,7 +99,7 @@ export default function Gallery() {
               />
 
               <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
-                <div className="flex items-center gap-2 text-xs text-[#D58A2B] font-medium mb-1">
+                <div className="flex items-center gap-2 text-xs text-[#F00000] font-semibold mb-1">
                   <span>{item.category}</span>
                   <span aria-hidden="true" className="text-white/45">
                     ·
@@ -134,7 +134,7 @@ export default function Gallery() {
               className="w-full flex items-center justify-between px-4 sm:px-8 py-3 bg-[#0A1020]/90 border-b border-white/10 z-20 shrink-0"
             >
               <div className="min-w-0 pr-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#D58A2B] mb-0.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#F00000] mb-0.5">
                   <span>{activeItem.category}</span>
                   <span className="text-white/40">·</span>
                   <span className="text-slate-300">{activeItem.location}</span>
@@ -173,7 +173,7 @@ export default function Gallery() {
                   showPrev();
                 }}
                 aria-label="Previous gallery image"
-                className="absolute left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/70 hover:bg-[#102FAD] border border-white/25 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-2xl hover:scale-110 active:scale-95"
+                className="absolute left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/70 hover:bg-[#112B99] border border-white/25 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-2xl hover:scale-110 active:scale-95"
               >
                 <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
               </button>
@@ -200,7 +200,7 @@ export default function Gallery() {
                   showNext();
                 }}
                 aria-label="Next gallery image"
-                className="absolute right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/70 hover:bg-[#102FAD] border border-white/25 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-2xl hover:scale-110 active:scale-95"
+                className="absolute right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/70 hover:bg-[#112B99] border border-white/25 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-2xl hover:scale-110 active:scale-95"
               >
                 <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
               </button>

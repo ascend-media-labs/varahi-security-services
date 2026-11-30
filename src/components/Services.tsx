@@ -121,9 +121,9 @@ export default function Services({ onNavigate }: ServicesProps) {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setSelectedCategory(category)}
-                      className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#102FAD] ${isActive
-                        ? 'bg-[#102FAD] text-white'
-                        : 'text-slate-600 hover:text-[#172033] hover:bg-slate-100'
+                      className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#112B99] ${isActive
+                        ? 'bg-[#112B99] text-white'
+                        : 'text-slate-600 hover:text-[#112B99] hover:bg-slate-100'
                         }`}
                     >
                       {category}
@@ -162,21 +162,21 @@ export default function Services({ onNavigate }: ServicesProps) {
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-[#172033]/65 via-transparent to-transparent"
                     />
-                    <div className="absolute bottom-3 left-3 w-10 h-10 rounded-lg bg-white text-[#102FAD] flex items-center justify-center shadow-sm border border-slate-200/80 transition-colors duration-200 group-hover:bg-[#F00000] group-hover:text-white group-hover:border-[#F00000]">
+                    <div className="absolute bottom-3 left-3 w-10 h-10 rounded-lg bg-white text-[#112B99] flex items-center justify-center shadow-sm border border-slate-200/80 transition-colors duration-200 group-hover:bg-[#F00000] group-hover:text-white group-hover:border-[#F00000]">
                       <ServiceIcon name={service.iconName} />
                     </div>
                   </div>
 
                   <div className="p-4 flex-1 flex flex-col">
                     <div className="flex items-center gap-2 text-xs text-slate-500 mb-1.5">
-                      <span className="font-mono font-medium text-[#D58A2B] tabular-nums">
+                      <span className="font-mono font-bold text-[#F00000] tabular-nums">
                         {service.number}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{service.category}</span>
                     </div>
 
-                    <h3 className="font-display font-bold text-[15.5px] xl:text-base text-[#172033] mb-2 group-hover:text-[#102FAD] transition-colors whitespace-nowrap truncate">
+                    <h3 className="font-display font-bold text-[15.5px] xl:text-base text-[#172033] mb-2 group-hover:text-[#112B99] transition-colors whitespace-nowrap truncate">
                       {service.title}
                     </h3>
 
