@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_ITEMS, type GalleryItem } from '../data/securityData';
 import ResilientImage from './ResilientImage';
 import Reveal from './Reveal';
@@ -96,10 +96,6 @@ export default function Gallery() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#0C1428]/90 via-[#0C1428]/25 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"
               />
-
-              <div className="absolute top-3 right-3 w-9 h-9 rounded-lg bg-[#172033]/75 text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                <Expand className="w-4 h-4" aria-hidden="true" />
-              </div>
 
               <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
                 <div className="flex items-center gap-2 text-xs text-[#D58A2B] font-medium mb-1">
