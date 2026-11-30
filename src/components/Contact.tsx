@@ -162,13 +162,35 @@ export default function Contact() {
       return;
     }
 
-    setSubmittedData({
+    const trimmedData = {
       name: values.name.trim(),
       phone: values.phone.trim(),
       email: values.email.trim(),
       service: values.service,
       message: values.message.trim(),
-    });
+    };
+
+    setSubmittedData(trimmedData);
+
+    const inquiryMessage = [
+      `*New Inquiry - VARAHI SECURITY SERVICES*`,
+      ``,
+      `*Full Name:* ${trimmedData.name}`,
+      `*Phone Number:* ${trimmedData.phone}`,
+      `*Email Address:* ${trimmedData.email}`,
+      `*Service Required:* ${trimmedData.service}`,
+      `*Message:* ${trimmedData.message}`,
+    ].join('\n');
+
+    const whatsappRedirectUrl = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(inquiryMessage)}`;
+
+    if (typeof window !== 'undefined') {
+      const newWin = window.open(whatsappRedirectUrl, '_blank');
+      if (!newWin || newWin.closed || typeof newWin.closed === 'undefined') {
+        window.location.href = whatsappRedirectUrl;
+      }
+    }
+
     setValues(INITIAL_VALUES);
     setErrors({});
     setTouched({});
@@ -379,8 +401,7 @@ export default function Contact() {
                   Send an Inquiry
                 </h3>
                 <p className="text-xs sm:text-[13px] text-slate-600 mb-3">
-                  Complete the form below to preview an inquiry submission for
-                  your property or business.
+                  Complete the form below to send your security inquiry directly to our operations desk via WhatsApp.
                 </p>
 
                 {submitAttempted && errorCount > 0 && !submittedData && (
@@ -408,15 +429,29 @@ export default function Contact() {
                     />
                     <div className="text-xs">
                       <p className="font-semibold mb-0.5">
-                        Demo Inquiry Recorded for {submittedData.name}
+                        Inquiry Sent to WhatsApp for {submittedData.name}!
                       </p>
-                      <p className="text-emerald-900/85 leading-snug">
-                        Thank you for testing the inquiry form for{' '}
-                        <strong>{submittedData.service}</strong>. Because this
-                        is a static frontend showcase website, no email or
-                        message was transmitted to a server. Please use the
-                        phone number or WhatsApp button to connect directly.
+                      <p className="text-emerald-900/85 leading-snug mb-1.5">
+                        Your inquiry details for <strong>{submittedData.service}</strong> have been formatted and sent to WhatsApp. If WhatsApp did not open automatically, click below:
                       </p>
+                      <a
+                        href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
+                          [
+                            `*New Inquiry - VARAHI SECURITY SERVICES*`,
+                            ``,
+                            `*Full Name:* ${submittedData.name}`,
+                            `*Phone Number:* ${submittedData.phone}`,
+                            `*Email Address:* ${submittedData.email}`,
+                            `*Service Required:* ${submittedData.service}`,
+                            `*Message:* ${submittedData.message}`,
+                          ].join('\n')
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-bold text-emerald-800 hover:text-emerald-950 underline"
+                      >
+                        <span>Open WhatsApp Chat Now →</span>
+                      </a>
                     </div>
                   </div>
                 )}
@@ -658,8 +693,7 @@ export default function Contact() {
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                     <p className="text-[11px] text-slate-500">
-                      Static site demo form — validates inputs locally on your
-                      device.
+                      Submitting will directly connect you to WhatsApp with your inquiry details.
                     </p>
                     <button
                       type="submit"
