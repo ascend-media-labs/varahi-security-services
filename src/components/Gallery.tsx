@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_ITEMS, type GalleryItem } from '../data/securityData';
 import ResilientImage from './ResilientImage';
@@ -115,84 +116,108 @@ export default function Gallery() {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {activeItem !== null && activeIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeItem.title}
-          onClick={closeLightbox}
-          className="fixed inset-0 z-50 bg-[#0A1020]/92 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 animate-modal-backdrop"
-        >
+      {/* Lightbox Modal with React Portal (covers full screen & fits viewport) */}
+      {activeItem !== null &&
+        activeIndex !== null &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl bg-[#172033] border border-white/15 rounded-2xl overflow-hidden shadow-2xl animate-modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeItem.title}
+            onClick={closeLightbox}
+            className="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-md flex flex-col justify-between select-none animate-modal-backdrop"
           >
-            {/* Lightbox Header */}
-            <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3.5 border-b border-white/10 bg-[#121A2B]">
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-[#D58A2B] truncate">
-                  {activeItem.category} · {activeItem.location}
-                </p>
-                <h3 className="font-display font-semibold text-base sm:text-lg text-white truncate">
+            {/* Top Bar */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full flex items-center justify-between px-4 sm:px-8 py-3 bg-[#0A1020]/90 border-b border-white/10 z-20 shrink-0"
+            >
+              <div className="min-w-0 pr-4">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#D58A2B] mb-0.5">
+                  <span>{activeItem.category}</span>
+                  <span className="text-white/40">·</span>
+                  <span className="text-slate-300">{activeItem.location}</span>
+                </div>
+                <h3 className="font-display font-bold text-base sm:text-lg text-white truncate">
                   {activeItem.title}
                 </h3>
               </div>
 
-              <div className="flex items-center gap-3 shrink-0">
-                <span className="font-mono text-xs text-slate-300 tabular-nums">
+              <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+                <span className="font-mono text-xs sm:text-sm text-slate-300 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 tabular-nums">
                   {String(activeIndex + 1).padStart(2, '0')} /{' '}
                   {String(GALLERY_ITEMS.length).padStart(2, '0')}
                 </span>
                 <button
                   type="button"
                   onClick={closeLightbox}
-                  aria-label="Close lightbox"
-                  className="w-10 h-10 rounded-lg bg-white/10 hover:bg-[#F00000] text-white flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-white"
+                  aria-label="Close fullscreen view"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 hover:bg-[#F00000] border border-white/20 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg hover:scale-105"
                 >
-                  <X className="w-5 h-5" aria-hidden="true" />
+                  <X className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            {/* Lightbox Image Stage */}
-            <div className="relative bg-black aspect-[16/10] w-full flex items-center justify-center overflow-hidden">
-              <ResilientImage
-                src={activeItem.image}
-                alt={activeItem.alt}
-                loading="eager"
-                fallbackTitle={activeItem.title}
-                className="w-full h-full object-contain"
-              />
-
+            {/* Middle Stage: Image strictly fitted to screen */}
+            <div
+              onClick={closeLightbox}
+              className="relative flex-1 w-full min-h-0 flex items-center justify-center px-3 sm:px-14 md:px-20 py-2 sm:py-3 overflow-hidden"
+            >
+              {/* Previous Button */}
               <button
                 type="button"
-                onClick={showPrev}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showPrev();
+                }}
                 aria-label="Previous gallery image"
-                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-lg bg-[#172033]/85 hover:bg-[#102FAD] border border-white/20 text-white flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-white"
+                className="absolute left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/70 hover:bg-[#102FAD] border border-white/25 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-2xl hover:scale-110 active:scale-95"
               >
-                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
               </button>
 
+              {/* Centered Image */}
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="relative max-h-full max-w-full flex items-center justify-center rounded-xl overflow-hidden shadow-2xl border border-white/15 bg-black/60"
+              >
+                <ResilientImage
+                  src={activeItem.image}
+                  alt={activeItem.alt}
+                  loading="eager"
+                  fallbackTitle={activeItem.title}
+                  className="max-h-[calc(100vh-170px)] max-w-[calc(100vw-24px)] sm:max-w-[calc(100vw-160px)] w-auto h-auto object-contain rounded-xl select-none"
+                />
+              </div>
+
+              {/* Next Button */}
               <button
                 type="button"
-                onClick={showNext}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showNext();
+                }}
                 aria-label="Next gallery image"
-                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-lg bg-[#172033]/85 hover:bg-[#102FAD] border border-white/20 text-white flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-white"
+                className="absolute right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/70 hover:bg-[#102FAD] border border-white/25 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-2xl hover:scale-110 active:scale-95"
               >
-                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Lightbox Footer Caption */}
-            <div className="px-4 sm:px-6 py-4 bg-[#121A2B] border-t border-white/10">
-              <p className="text-sm text-slate-200 leading-relaxed">
+            {/* Bottom Caption Bar */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full px-4 sm:px-8 py-3 bg-[#0A1020]/90 border-t border-white/10 z-20 shrink-0 text-center"
+            >
+              <p className="max-w-3xl mx-auto text-xs sm:text-sm text-slate-200 leading-relaxed drop-shadow">
                 {activeItem.description}
               </p>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
