@@ -245,7 +245,7 @@ export default function Contact() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-semibold text-slate-500 leading-none mb-0.5">
-                      Office Address
+                      Head Office
                     </p>
                     <p className="text-xs font-medium text-[#172033] leading-snug">
                       {CONTACT_INFO.addressLine1}
@@ -262,14 +262,22 @@ export default function Contact() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-semibold text-slate-500 leading-none mb-0.5">
-                      Phone Number
+                      Phone Numbers
                     </p>
-                    <a
-                      href={CONTACT_INFO.phoneHref}
-                      className="font-mono text-xs sm:text-[13px] font-semibold text-[#172033] hover:text-[#F00000] transition-colors"
-                    >
-                      {CONTACT_INFO.phoneDisplay}
-                    </a>
+                    <div className="flex flex-col gap-0.5">
+                      <a
+                        href={CONTACT_INFO.phoneHref}
+                        className="font-mono text-xs sm:text-[13px] font-semibold text-[#172033] hover:text-[#F00000] transition-colors"
+                      >
+                        {CONTACT_INFO.phoneDisplay}
+                      </a>
+                      <a
+                        href={CONTACT_INFO.secondaryPhoneHref}
+                        className="font-mono text-xs sm:text-[13px] font-semibold text-[#172033] hover:text-[#F00000] transition-colors"
+                      >
+                        {CONTACT_INFO.secondaryPhoneDisplay}
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -296,9 +304,12 @@ export default function Contact() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-semibold text-slate-500 leading-none mb-0.5">
-                      Operations Hours
+                      Training Center
                     </p>
-                    <p className="text-xs text-slate-700 leading-snug">
+                    <p className="text-xs font-medium text-[#172033] leading-snug">
+                      {CONTACT_INFO.trainingCenter}
+                    </p>
+                    <p className="text-[11px] text-slate-600 leading-snug">
                       {CONTACT_INFO.hours}
                     </p>
                   </div>
@@ -318,64 +329,37 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Clean Google Maps Embed Placeholder Card */}
-            <div className="rounded-2xl overflow-hidden border-2 border-[#F00000] bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 flex-1 flex flex-col justify-between min-h-[145px] service-card-premium">
+            {/* Live Google Maps Card */}
+            <div className="rounded-2xl overflow-hidden border-2 border-[#F00000] bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 flex-1 flex flex-col justify-between min-h-[185px] service-card-premium">
               <div className="relative flex-1 bg-[#E9EEF6] p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden">
-                {/* Architectural Grid Pattern */}
-                <svg
-                  aria-hidden="true"
-                  className="absolute inset-0 w-full h-full opacity-45"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <defs>
-                    <pattern
-                      id="city-grid"
-                      width="36"
-                      height="36"
-                      patternUnits="userSpaceOnUse"
-                    >
-                      <path
-                        d="M 36 0 L 0 0 0 36"
-                        fill="none"
-                        stroke="#CBD5E1"
-                        strokeWidth="1"
-                      />
-                    </pattern>
-                  </defs>
-                  <rect width="100%" height="100%" fill="url(#city-grid)" />
-                  <path
-                    d="M 0 90 Q 140 65 280 95 T 520 75"
-                    fill="none"
-                    stroke="#FFFFFF"
-                    strokeWidth="6"
-                  />
-                  <path
-                    d="M 160 0 L 185 200"
-                    fill="none"
-                    stroke="#FFFFFF"
-                    strokeWidth="5"
-                  />
-                </svg>
+                {/* Live Google Map Iframe */}
+                <iframe
+                  title="VARAHI SECURITY SERVICES Training Center Location Map"
+                  src={CONTACT_INFO.mapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 w-full h-full border-0"
+                />
 
-                <div className="relative z-10 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-[#F00000] bg-white/95 px-2.5 py-1 rounded-md border border-[#F00000]/25">
-                    Google Maps Location Placeholder
+                <div className="relative z-10 flex items-center justify-between gap-2 pointer-events-none">
+                  <span className="text-[11px] font-semibold text-[#F00000] bg-white/95 px-2.5 py-1 rounded-md border border-[#F00000]/25 shadow-xs">
+                    Training Center · Ranastalam, Srikakulam
                   </span>
                 </div>
 
-                <div className="relative z-10 mt-3 flex items-end justify-between gap-3">
-                  <div className="bg-white/95 backdrop-blur-xs px-3 py-2 rounded-lg border border-[#F00000]/25 max-w-xs">
+                <div className="relative z-10 mt-12 flex items-end justify-between gap-3">
+                  <div className="bg-white/95 backdrop-blur-xs px-3 py-2 rounded-lg border border-[#F00000]/25 shadow-xs max-w-xs">
                     <div className="flex items-center gap-1.5 mb-0.5">
                       <MapPin
                         className="w-3.5 h-3.5 text-[#F00000] shrink-0"
                         aria-hidden="true"
                       />
                       <p className="font-display font-bold text-[11px] text-[#172033]">
-                        VARAHI SECURITY SERVICES
+                        Training Center
                       </p>
                     </div>
-                    <p className="text-[11px] text-slate-600">
-                      Madhapur Main Road, Hyderabad 500081
+                    <p className="text-[11px] text-slate-600 leading-snug">
+                      {CONTACT_INFO.trainingCenter}
                     </p>
                   </div>
 
@@ -383,7 +367,7 @@ export default function Contact() {
                     href={CONTACT_INFO.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#112B99] hover:bg-[#F00000] rounded-lg transition-colors shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#112B99] hover:bg-[#F00000] rounded-lg shadow-sm transition-colors shrink-0"
                   >
                     <span>Open Map</span>
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -479,7 +463,7 @@ export default function Contact() {
                           onBlur={() => handleFieldBlur('name')}
                           aria-invalid={Boolean(errors.name)}
                           aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                          placeholder="e.g. Rajesh Kumar"
+                          placeholder="Enter your full name"
                           className={`w-full px-3 py-2 pr-8 text-xs sm:text-sm bg-white rounded-lg border text-[#172033] placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-colors ${
                             errors.name
                               ? 'border-[#F00000] focus:ring-[#F00000]/20'
@@ -528,7 +512,7 @@ export default function Contact() {
                           onBlur={() => handleFieldBlur('phone')}
                           aria-invalid={Boolean(errors.phone)}
                           aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
-                          placeholder="+91 98765 43210"
+                          placeholder="+91 89194 18447"
                           className={`w-full px-3 py-2 pr-8 text-xs sm:text-sm bg-white rounded-lg border text-[#172033] placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-colors ${
                             errors.phone
                               ? 'border-[#F00000] focus:ring-[#F00000]/20'
@@ -578,7 +562,7 @@ export default function Contact() {
                           onBlur={() => handleFieldBlur('email')}
                           aria-invalid={Boolean(errors.email)}
                           aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                          placeholder="name@company.com"
+                          placeholder="yourname@gmail.com"
                           className={`w-full px-3 py-2 pr-8 text-xs sm:text-sm bg-white rounded-lg border text-[#172033] placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-colors ${
                             errors.email
                               ? 'border-[#F00000] focus:ring-[#F00000]/20'

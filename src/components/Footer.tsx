@@ -201,12 +201,20 @@ export default function Footer({ onNavigate }: FooterProps) {
                   <span className="block text-[11px] text-slate-400 leading-none mb-0.5">
                     Helpline
                   </span>
-                  <a
-                    href={CONTACT_INFO.phoneHref}
-                    className="font-medium text-white hover:text-[#F00000] transition-colors tabular-nums"
-                  >
-                    {CONTACT_INFO.phoneDisplay}
-                  </a>
+                  <div className="flex flex-col gap-0.5">
+                    <a
+                      href={CONTACT_INFO.phoneHref}
+                      className="font-medium text-white hover:text-[#F00000] transition-colors tabular-nums"
+                    >
+                      {CONTACT_INFO.phoneDisplay}
+                    </a>
+                    <a
+                      href={CONTACT_INFO.secondaryPhoneHref}
+                      className="font-medium text-slate-200 hover:text-[#F00000] transition-colors tabular-nums"
+                    >
+                      {CONTACT_INFO.secondaryPhoneDisplay}
+                    </a>
+                  </div>
                 </div>
               </li>
 
@@ -233,15 +241,18 @@ export default function Footer({ onNavigate }: FooterProps) {
                 </div>
                 <div>
                   <span className="block text-[11px] text-slate-400 leading-none mb-0.5">
-                    Head Office
+                    Head Office & Training Center
                   </span>
+                  <p className="text-slate-300/90 leading-snug mb-1">
+                    {CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2}
+                  </p>
                   <a
                     href={CONTACT_INFO.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-slate-300/90 hover:text-white transition-colors leading-snug block group"
                   >
-                    <span>{CONTACT_INFO.addressLine1}, {CONTACT_INFO.addressLine2}</span>
+                    <span>Training Center: {CONTACT_INFO.trainingCenter}</span>
                     <span className="block text-[10.5px] text-[#F00000] group-hover:underline mt-0.5">
                       View on Google Maps →
                     </span>

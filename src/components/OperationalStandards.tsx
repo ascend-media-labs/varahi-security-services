@@ -3,9 +3,11 @@ import {
   Award,
   Clock,
   Dumbbell,
+  MapPin,
+  UserCheck,
   Users,
 } from 'lucide-react';
-import { OPERATIONAL_STANDARDS } from '../data/securityData';
+import { CONTACT_INFO, OPERATIONAL_STANDARDS } from '../data/securityData';
 import Reveal from './Reveal';
 
 export default function OperationalStandards() {
@@ -158,9 +160,9 @@ export default function OperationalStandards() {
           </div>
         </Reveal>
 
-        {/* Row 2: 04 Certification + 05 Manpower */}
+        {/* Row 2: 04 Certification + 05 Manpower + 06 Eligibility & Training Center */}
         <Reveal delay={100}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {/* 04. Certification */}
             <article className="group p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 border-2 border-[#F00000] flex flex-col justify-between service-card-premium h-full">
               <div>
@@ -221,6 +223,59 @@ export default function OperationalStandards() {
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {OPERATIONAL_STANDARDS.manpower.description}
                 </p>
+              </div>
+            </article>
+
+            {/* 06. Eligibility & Training Center */}
+            <article className="group p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 border-2 border-[#F00000] flex flex-col justify-between service-card-premium h-full md:col-span-2 lg:col-span-1">
+              <div>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#F00000] text-white flex items-center justify-center shrink-0 shadow-sm transition-all duration-200 group-hover:bg-[#D10000] group-hover:scale-105">
+                    <UserCheck className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <span className="font-mono text-xs font-bold text-[#F00000] tabular-nums">
+                      06
+                    </span>
+                    <h3 className="font-display font-bold text-lg text-[#F00000] group-hover:text-[#D10000] transition-colors leading-snug">
+                      Eligibility & Training Center
+                    </h3>
+                  </div>
+                </div>
+
+                <ul className="space-y-2 mb-3">
+                  {OPERATIONAL_STANDARDS.eligibilityAndCenter.specs.map((row) => (
+                    <li
+                      key={row.label}
+                      className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-lg bg-white border border-[#F00000]/25 text-xs sm:text-sm subcard-glow"
+                    >
+                      <span className="text-slate-600 font-medium">{row.label}</span>
+                      <span className="font-bold text-[#F00000] tabular-nums">
+                        {row.value}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={CONTACT_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-[#F00000]/25 text-xs text-slate-700 hover:border-[#F00000] transition-colors subcard-glow"
+                >
+                  <MapPin
+                    className="w-4 h-4 text-[#F00000] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <span className="block font-bold text-[#172033] mb-0.5">
+                      Training Center Location
+                    </span>
+                    <span className="leading-snug block text-slate-600">
+                      {OPERATIONAL_STANDARDS.eligibilityAndCenter.centerAddress}
+                    </span>
+                  </div>
+                </a>
               </div>
             </article>
           </div>
