@@ -49,13 +49,11 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
           }}
           className="group flex items-center gap-2 sm:gap-2.5 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#112B99] rounded-lg"
         >
-          <div className="p-0.5 sm:p-1 rounded-lg bg-white border border-slate-200/90 shadow-2xs transition-transform duration-200 group-hover:scale-[1.03]">
-            <img
-              src={BRAND_LOGO_URL}
-              alt="VARAHI SECURITY SERVICES Official Logo"
-              className="h-8 sm:h-9 lg:h-10 w-auto object-contain shrink-0"
-            />
-          </div>
+          <img
+            src={BRAND_LOGO_URL}
+            alt="VARAHI SECURITY SERVICES Official Logo"
+            className="h-10 sm:h-11 lg:h-12 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105 drop-shadow-xs"
+          />
           <span className="font-display font-extrabold text-[12.5px] sm:text-sm md:text-[13px] lg:text-[15.5px] xl:text-[17px] tracking-tight whitespace-nowrap">
             <span className="text-[#172033] group-hover:text-[#112B99] transition-colors">
               VARAHI SECURITY{' '}

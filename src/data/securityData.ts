@@ -1,5 +1,4 @@
-export const BRAND_LOGO_URL =
-  '/assets/aistudio/WhatsApp_Image_2026-11-28_at_9.35.47_AM_26eb4d6e.jpeg';
+export const BRAND_LOGO_URL = '/logo.png';
 
 export interface NavItem {
   id: string;

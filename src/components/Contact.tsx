@@ -233,14 +233,14 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
           {/* Left Column: Contact Details, WhatsApp CTA & Map Location */}
           <Reveal direction="left" className="lg:col-span-5 flex flex-col justify-between gap-3">
-            <div className="p-3.5 sm:p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3 card-glow">
-              <h3 className="font-display font-bold text-base sm:text-lg text-[#112B99]">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 border-2 border-[#F00000] space-y-3 service-card-premium">
+              <h3 className="font-display font-bold text-base sm:text-lg text-[#F00000]">
                 Head Office & Control Desk
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                 <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#112B99]/10 text-[#112B99] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#F00000]/10 text-[#F00000] flex items-center justify-center shrink-0">
                     <MapPin className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
@@ -266,7 +266,7 @@ export default function Contact() {
                     </p>
                     <a
                       href={CONTACT_INFO.phoneHref}
-                      className="font-mono text-xs sm:text-[13px] font-semibold text-[#172033] hover:text-[#112B99] transition-colors"
+                      className="font-mono text-xs sm:text-[13px] font-semibold text-[#172033] hover:text-[#F00000] transition-colors"
                     >
                       {CONTACT_INFO.phoneDisplay}
                     </a>
@@ -274,7 +274,7 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#112B99]/10 text-[#112B99] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#F00000]/10 text-[#F00000] flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
@@ -283,7 +283,7 @@ export default function Contact() {
                     </p>
                     <a
                       href={`mailto:${CONTACT_INFO.email}`}
-                      className="text-xs font-medium text-[#172033] hover:text-[#112B99] transition-colors break-all leading-snug block"
+                      className="text-xs font-medium text-[#172033] hover:text-[#F00000] transition-colors break-all leading-snug block"
                     >
                       {CONTACT_INFO.email}
                     </a>
@@ -291,7 +291,7 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-slate-200/70 text-[#172033] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#F00000]/10 text-[#F00000] flex items-center justify-center shrink-0">
                     <Clock className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
@@ -319,7 +319,7 @@ export default function Contact() {
             </div>
 
             {/* Clean Google Maps Embed Placeholder Card */}
-            <div className="rounded-xl overflow-hidden border border-slate-200 bg-[#F8FAFC] flex-1 flex flex-col justify-between min-h-[145px] card-glow">
+            <div className="rounded-2xl overflow-hidden border-2 border-[#F00000] bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 flex-1 flex flex-col justify-between min-h-[145px] service-card-premium">
               <div className="relative flex-1 bg-[#E9EEF6] p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden">
                 {/* Architectural Grid Pattern */}
                 <svg
@@ -358,13 +358,13 @@ export default function Contact() {
                 </svg>
 
                 <div className="relative z-10 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-[#112B99] bg-white/95 px-2.5 py-1 rounded-md border border-slate-200">
+                  <span className="text-[11px] font-semibold text-[#F00000] bg-white/95 px-2.5 py-1 rounded-md border border-[#F00000]/25">
                     Google Maps Location Placeholder
                   </span>
                 </div>
 
                 <div className="relative z-10 mt-3 flex items-end justify-between gap-3">
-                  <div className="bg-white/95 backdrop-blur-xs px-3 py-2 rounded-lg border border-slate-200 max-w-xs">
+                  <div className="bg-white/95 backdrop-blur-xs px-3 py-2 rounded-lg border border-[#F00000]/25 max-w-xs">
                     <div className="flex items-center gap-1.5 mb-0.5">
                       <MapPin
                         className="w-3.5 h-3.5 text-[#F00000] shrink-0"
@@ -383,7 +383,7 @@ export default function Contact() {
                     href={CONTACT_INFO.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#172033] hover:bg-[#102FAD] rounded-lg transition-colors shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#112B99] hover:bg-[#F00000] rounded-lg transition-colors shrink-0"
                   >
                     <span>Open Map</span>
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -395,9 +395,9 @@ export default function Contact() {
 
           {/* Right Column: Validated Static Demo Contact Form */}
           <Reveal direction="right" delay={80} className="lg:col-span-7">
-            <div className="h-full p-4 sm:p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 card-glow flex flex-col justify-between">
+            <div className="h-full p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 border-2 border-[#F00000] service-card-premium flex flex-col justify-between">
               <div>
-                <h3 className="font-display font-bold text-base sm:text-lg text-[#112B99] mb-0.5">
+                <h3 className="font-display font-bold text-base sm:text-lg text-[#F00000] mb-0.5">
                   Send an Inquiry
                 </h3>
                 <p className="text-xs sm:text-[13px] text-slate-600 mb-3">

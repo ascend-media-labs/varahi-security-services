@@ -80,7 +80,7 @@ export default function Gallery() {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`View ${item.title} in full screen`}
-                className="group relative w-full text-left rounded-xl overflow-hidden border border-slate-200 bg-slate-900 card-glow-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112B99]"
+                className="group relative w-full text-left rounded-2xl overflow-hidden border-2 border-[#F00000] bg-slate-900 service-card-premium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F00000]"
               >
               <div className="aspect-[4/3] w-full overflow-hidden">
                 <ResilientImage
@@ -95,7 +95,7 @@ export default function Gallery() {
 
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0C1428]/90 via-[#0C1428]/25 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"
+                className="absolute inset-0 bg-gradient-to-t from-[#240606]/90 via-[#0C1428]/25 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"
               />
 
               <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5">

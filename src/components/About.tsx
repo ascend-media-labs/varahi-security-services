@@ -98,7 +98,7 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
           {/* Left Column: Operations Image */}
           <Reveal direction="left" className="lg:col-span-5 flex flex-col">
-            <div className="relative flex-1 min-h-[300px] sm:min-h-[360px] lg:min-h-0 rounded-2xl overflow-hidden border border-slate-200 bg-white card-glow flex flex-col justify-end">
+            <div className="relative flex-1 min-h-[300px] sm:min-h-[360px] lg:min-h-0 rounded-2xl overflow-hidden border-2 border-[#F00000] bg-white service-card-premium flex flex-col justify-end">
               <ResilientImage
                 src="/src/assets/images/about_varahi_security.jpg"
                 alt="VARAHI SECURITY SERVICES comprehensive protection, guarding, and surveillance operations"
@@ -146,13 +146,13 @@ export default function About() {
 
                 {/* Mission & Vision Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
-                  <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 card-glow flex flex-col justify-between">
+                  <div className="group p-4 rounded-2xl bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 border-2 border-[#F00000] service-card-premium flex flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-2.5 mb-2">
-                        <div className="w-8 h-8 rounded-lg bg-[#112B99]/10 text-[#112B99] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#F00000] text-white flex items-center justify-center shrink-0 shadow-xs transition-all duration-200 group-hover:bg-[#D10000] group-hover:scale-105">
                           <Compass className="w-4 h-4" aria-hidden="true" />
                         </div>
-                        <h3 className="font-display font-bold text-base text-[#112B99]">
+                        <h3 className="font-display font-bold text-base text-[#F00000] group-hover:text-[#D10000] transition-colors">
                           Our Mission
                         </h3>
                       </div>
@@ -163,13 +163,13 @@ export default function About() {
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 card-glow flex flex-col justify-between">
+                  <div className="group p-4 rounded-2xl bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 border-2 border-[#F00000] service-card-premium flex flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-2.5 mb-2">
-                        <div className="w-8 h-8 rounded-lg bg-[#F00000]/10 text-[#F00000] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#F00000] text-white flex items-center justify-center shrink-0 shadow-xs transition-all duration-200 group-hover:bg-[#D10000] group-hover:scale-105">
                           <Eye className="w-4 h-4" aria-hidden="true" />
                         </div>
-                        <h3 className="font-display font-bold text-base text-[#112B99]">
+                        <h3 className="font-display font-bold text-base text-[#F00000] group-hover:text-[#D10000] transition-colors">
                           Our Vision
                         </h3>
                       </div>
@@ -213,9 +213,9 @@ export default function About() {
             {OPERATIONS_METRICS.map((item) => (
               <div
                 key={item.label}
-                className="px-4 py-3 sm:py-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between card-glow"
+                className="px-4 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 border-2 border-[#F00000] flex flex-col justify-between service-card-premium"
               >
-                <p className="font-mono text-xl sm:text-2xl font-bold text-[#112B99] tabular-nums mb-0.5">
+                <p className="font-mono text-xl sm:text-2xl font-bold text-[#F00000] tabular-nums mb-0.5">
                   <AnimatedMetric
                     target={item.target}
                     suffix={item.suffix}

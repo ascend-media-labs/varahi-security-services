@@ -27,12 +27,6 @@ function StrengthIcon({ name }: { name: StrengthItem['iconName'] }) {
   }
 }
 
-const ACCENT_STYLES: Record<StrengthItem['accentColor'], string> = {
-  blue: 'bg-[#112B99]/10 text-[#112B99]',
-  red: 'bg-[#F00000]/10 text-[#F00000]',
-  gold: 'bg-[#112B99]/10 text-[#112B99]',
-};
-
 export default function WhyChooseUs() {
   return (
     <section
@@ -62,22 +56,18 @@ export default function WhyChooseUs() {
           {STRENGTHS.map((item, idx) => (
             <Reveal key={item.id} delay={(idx % 3) * 65} className="flex">
               <article
-                className="p-4 sm:p-5 w-full rounded-xl bg-white border border-slate-200 card-glow flex flex-col"
+                className="group p-4 sm:p-5 w-full rounded-2xl bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 border-2 border-[#F00000] service-card-premium flex flex-col"
               >
               <div className="flex items-center justify-between gap-4 mb-3.5">
-                <div
-                  className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
-                    ACCENT_STYLES[item.accentColor]
-                  }`}
-                >
+                <div className="w-12 h-12 rounded-xl bg-[#F00000] text-white flex items-center justify-center shrink-0 shadow-sm transition-all duration-200 group-hover:bg-[#D10000] group-hover:scale-105">
                   <StrengthIcon name={item.iconName} />
                 </div>
-                <span className="font-mono text-xs font-medium text-slate-500 whitespace-nowrap">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F00000]/10 border border-[#F00000]/25 font-mono text-[11px] font-semibold text-[#D10000] whitespace-nowrap">
                   {item.metric}
                 </span>
               </div>
 
-              <h3 className="font-display font-bold text-[15px] xl:text-base text-[#112B99] mb-2 leading-snug lg:whitespace-nowrap truncate">
+              <h3 className="font-display font-bold text-[15px] xl:text-base text-[#F00000] group-hover:text-[#D10000] transition-colors mb-2 leading-snug lg:whitespace-nowrap truncate">
                 {item.title}
               </h3>
 

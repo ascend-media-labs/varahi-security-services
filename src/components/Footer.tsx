@@ -52,7 +52,7 @@ export default function Footer({ onNavigate }: FooterProps) {
       <div className="relative z-10 w-full px-4 sm:px-5 md:px-6 lg:px-8 xl:px-10 pt-4 sm:pt-5 pb-4">
         {/* Executive Dispatch CTA Banner */}
         <Reveal>
-          <div className="mb-4 sm:mb-5 px-4 py-3.5 sm:px-5 sm:py-4 rounded-xl bg-[#1A243B]/90 border border-white/10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3 card-glow-dark">
+          <div className="mb-4 sm:mb-5 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl bg-[#1A243B]/90 border-2 border-[#F00000] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3 card-glow-dark">
           <div className="min-w-0">
             <p className="text-[11px] font-semibold text-[#F00000] tracking-wide mb-0.5">
               24/7 Security Operations & Rapid Deployment
@@ -97,12 +97,12 @@ export default function Footer({ onNavigate }: FooterProps) {
                 e.preventDefault();
                 onNavigate('home');
               }}
-              className="inline-flex items-center bg-white rounded-lg p-1.5 border border-[#112B99]/30 shadow-sm mb-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center mb-3 transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded-lg"
             >
               <img
                 src={BRAND_LOGO_URL}
                 alt="VARAHI SECURITY SERVICES Official Logo"
-                className="h-11 w-auto object-contain"
+                className="h-16 sm:h-20 w-auto object-contain drop-shadow-md"
               />
             </a>
             <h3 className="font-display font-bold text-sm sm:text-base text-white tracking-tight mb-1.5">

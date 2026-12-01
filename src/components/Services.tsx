@@ -148,9 +148,9 @@ export default function Services({ onNavigate }: ServicesProps) {
               <Reveal key={service.id} delay={idx * 45} className="flex">
                 <article
                   id={service.id}
-                  className="group flex flex-col w-full bg-white rounded-xl border border-slate-200 overflow-hidden card-glow scroll-mt-20 sm:scroll-mt-24"
+                  className="group flex flex-col w-full bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 rounded-2xl border-2 border-[#F00000] overflow-hidden service-card-premium scroll-mt-20 sm:scroll-mt-24"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-slate-900">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-slate-900 border-b-2 border-[#F00000]">
                     <ResilientImage
                       src={service.image}
                       alt={service.alt}
@@ -160,23 +160,30 @@ export default function Services({ onNavigate }: ServicesProps) {
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#172033]/65 via-transparent to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-[#3B0606]/75 via-[#F00000]/15 to-transparent"
                     />
-                    <div className="absolute bottom-3 left-3 w-10 h-10 rounded-lg bg-white text-[#112B99] flex items-center justify-center shadow-sm border border-slate-200/80 transition-colors duration-200 group-hover:bg-[#F00000] group-hover:text-white group-hover:border-[#F00000]">
+                    <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-md bg-[#F00000]/95 backdrop-blur-xs border border-white/30 font-mono text-[11px] font-bold text-white tabular-nums shadow-sm">
+                      {service.number}
+                    </span>
+                    <div className="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-[#F00000] text-white flex items-center justify-center shadow-md border-2 border-white/95 transition-all duration-200 group-hover:bg-[#D10000] group-hover:scale-105">
                       <ServiceIcon name={service.iconName} />
                     </div>
                   </div>
 
-                  <div className="p-4 flex-1 flex flex-col">
-                    <div className="flex items-center gap-2 text-xs text-slate-500 mb-1.5">
-                      <span className="font-mono font-bold text-[#F00000] tabular-nums">
-                        {service.number}
+                  <div className="p-4 sm:p-4.5 flex-1 flex flex-col">
+                    <div className="mb-2.5">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F00000]/10 border border-[#F00000]/25 text-[11px] font-semibold text-[#D10000]">
+                        <span className="font-mono font-bold text-[#F00000] tabular-nums">
+                          {service.number}
+                        </span>
+                        <span aria-hidden="true" className="text-[#F00000]/45">
+                          ·
+                        </span>
+                        <span>{service.category}</span>
                       </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{service.category}</span>
                     </div>
 
-                    <h3 className="font-display font-bold text-[15.5px] xl:text-base text-[#112B99] mb-2 group-hover:text-[#F00000] transition-colors whitespace-nowrap truncate">
+                    <h3 className="font-display font-bold text-[15.5px] xl:text-base text-[#F00000] mb-2 group-hover:text-[#D10000] transition-colors whitespace-nowrap truncate">
                       {service.title}
                     </h3>
 
