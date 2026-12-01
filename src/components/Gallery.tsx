@@ -82,12 +82,18 @@ export default function Gallery() {
                 aria-label={`View ${item.title} in full screen`}
                 className="group relative w-full text-left rounded-2xl overflow-hidden border-2 border-[#F00000] bg-slate-900 service-card-premium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F00000]"
               >
-              <div className="aspect-[4/3] w-full overflow-hidden">
+              <div
+                className={`aspect-[4/3] w-full overflow-hidden ${
+                  item.cardBg ?? 'bg-slate-900'
+                }`}
+              >
                 <ResilientImage
                   src={item.image}
                   alt={item.alt}
                   fallbackTitle={item.title}
-                  className={`w-full h-full object-cover ${
+                  className={`w-full h-full ${
+                    item.imageFit === 'contain' ? 'object-contain' : 'object-cover'
+                  } ${
                     item.imagePosition ?? 'object-center'
                   } transition-transform duration-300 ease-out group-hover:scale-105`}
                 />

@@ -458,6 +458,8 @@ export interface GalleryItem {
   location: string;
   image: string;
   imagePosition?: string;
+  imageFit?: 'cover' | 'contain';
+  cardBg?: string;
   alt: string;
   description: string;
 }
@@ -480,7 +482,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Leadership & Discipline',
     location: 'Training Division',
     image: '/gallery/gallery-02.jpg',
-    imagePosition: 'object-top',
+    imagePosition: 'object-center',
+    imageFit: 'contain',
+    cardBg: 'bg-gradient-to-b from-[#033ECC] from-75% to-[#1D2212]',
     alt: 'Senior uniformed commanding officer portrait',
     description:
       'Experienced ex-service leadership guiding drill discipline, supervision, and personnel readiness.',
