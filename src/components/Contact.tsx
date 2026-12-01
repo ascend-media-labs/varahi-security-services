@@ -7,7 +7,6 @@ import {
   ExternalLink,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   Send,
 } from 'lucide-react';
@@ -202,11 +201,6 @@ export default function Contact() {
 
   const errorCount = Object.values(errors).filter(Boolean).length;
 
-  const whatsappMessage = encodeURIComponent(
-    'Hello VARAHI SECURITY SERVICES, I would like to inquire about your security services.'
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${whatsappMessage}`;
-
   return (
     <section
       id="contact"
@@ -314,18 +308,6 @@ export default function Contact() {
                     </p>
                   </div>
                 </div>
-              </div>
-
-              <div>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#112B99] hover:bg-[#0D2278] rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112B99]"
-                >
-                  <MessageCircle className="w-4 h-4 text-white" aria-hidden="true" />
-                  <span>Chat on WhatsApp</span>
-                </a>
               </div>
             </div>
 
