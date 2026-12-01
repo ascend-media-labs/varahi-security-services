@@ -16,6 +16,7 @@ import Reveal from './Reveal';
 
 interface FooterProps {
   onNavigate: (id: string, targetId?: string) => void;
+  onSelectService?: (serviceId: string) => void;
 }
 
 interface FooterServiceItem {
@@ -34,7 +35,7 @@ const FOOTER_SERVICES: FooterServiceItem[] = [
   { id: 'complete-safety-check', name: 'Complete Safety Check' },
 ];
 
-export default function Footer({ onNavigate }: FooterProps) {
+export default function Footer({ onNavigate, onSelectService }: FooterProps) {
   return (
     <footer className="relative bg-[#131B2E] text-slate-300 overflow-hidden">
       {/* Precision Dual-Color Brand Strip */}
@@ -165,10 +166,14 @@ export default function Footer({ onNavigate }: FooterProps) {
               {FOOTER_SERVICES.map((service) => (
                 <li key={service.id}>
                   <a
-                    href={`#${service.id}`}
+                    href={`#service/${service.id}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('services', service.id);
+                      if (onSelectService) {
+                        onSelectService(service.id);
+                      } else {
+                        onNavigate('services', service.id);
+                      }
                     }}
                     className="group inline-flex items-center gap-1.5 text-[13px] text-slate-300 hover:text-white transition-colors"
                   >

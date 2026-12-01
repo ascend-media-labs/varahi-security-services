@@ -55,9 +55,13 @@ function ServiceIcon({ name }: { name: ServiceItem['iconName'] }) {
 
 interface ServicesProps {
   onNavigate?: (id: string, targetId?: string) => void;
+  onSelectService?: (serviceId: string) => void;
 }
 
-export default function Services({ onNavigate }: ServicesProps) {
+export default function Services({
+  onNavigate: _onNavigate,
+  onSelectService,
+}: ServicesProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<ServiceCategory>('All');
 
@@ -148,7 +152,17 @@ export default function Services({ onNavigate }: ServicesProps) {
               <Reveal key={service.id} delay={idx * 45} className="flex">
                 <article
                   id={service.id}
-                  className="group flex flex-col w-full bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 rounded-2xl border-2 border-[#F00000] overflow-hidden service-card-premium scroll-mt-20 sm:scroll-mt-24"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onSelectService?.(service.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectService?.(service.id);
+                    }
+                  }}
+                  aria-label={`View full details for ${service.title}`}
+                  className="group flex flex-col w-full bg-gradient-to-b from-white via-white to-[#FFF1F1]/90 rounded-2xl border-2 border-[#F00000] overflow-hidden service-card-premium scroll-mt-20 sm:scroll-mt-24 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112B99]"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-slate-900 border-b-2 border-[#F00000]">
                     <ResilientImage

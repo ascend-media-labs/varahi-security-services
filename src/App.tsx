@@ -7,32 +7,48 @@ import Gallery from './components/Gallery';
 import HeroCarousel from './components/HeroCarousel';
 import Navbar from './components/Navbar';
 import OperationalStandards from './components/OperationalStandards';
+import ServiceDetail from './components/ServiceDetail';
 import Services from './components/Services';
 import WhyChooseUs from './components/WhyChooseUs';
+import { SERVICES } from './data/securityData';
 
 const VALID_VIEWS = ['home', 'about', 'services', 'gallery', 'contact'] as const;
-type ViewId = (typeof VALID_VIEWS)[number];
+type BaseViewId = (typeof VALID_VIEWS)[number];
+type ViewId = BaseViewId | 'service-detail';
 
-function getInitialView(): ViewId {
-  if (typeof window === 'undefined') return 'home';
+function parseHashState(): { view: ViewId; serviceId: string | null } {
+  if (typeof window === 'undefined') {
+    return { view: 'home', serviceId: null };
+  }
   const hash = window.location.hash.replace('#', '');
+  if (hash.startsWith('service/')) {
+    const id = hash.slice('service/'.length);
+    if (SERVICES.some((s) => s.id === id)) {
+      return { view: 'service-detail', serviceId: id };
+    }
+  }
   if ((VALID_VIEWS as readonly string[]).includes(hash)) {
-    return hash as ViewId;
+    return { view: hash as BaseViewId, serviceId: null };
   }
-  if (hash) {
-    return 'services';
+  if (hash && SERVICES.some((s) => s.id === hash)) {
+    return { view: 'services', serviceId: null };
   }
-  return 'home';
+  return { view: 'home', serviceId: null };
 }
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ViewId>(getInitialView);
+  const [initialState] = useState(parseHashState);
+  const [activeView, setActiveView] = useState<ViewId>(initialState.view);
+  const [selectedServiceId, setSelectedServiceId] = useState<string | null>(
+    initialState.serviceId
+  );
 
   const navigateTo = useCallback((id: string, targetId?: string) => {
-    const nextView: ViewId = (VALID_VIEWS as readonly string[]).includes(id)
-      ? (id as ViewId)
+    const nextView: BaseViewId = (VALID_VIEWS as readonly string[]).includes(id)
+      ? (id as BaseViewId)
       : 'home';
 
+    setSelectedServiceId(null);
     setActiveView(nextView);
 
     if (typeof window !== 'undefined') {
@@ -55,14 +71,40 @@ export default function App() {
     }
   }, []);
 
+  const openServiceDetail = useCallback((serviceId: string) => {
+    if (!SERVICES.some((s) => s.id === serviceId)) return;
+    setSelectedServiceId(serviceId);
+    setActiveView('service-detail');
+
+    if (typeof window !== 'undefined') {
+      const targetHash = `#service/${serviceId}`;
+      if (window.location.hash !== targetHash) {
+        window.history.pushState(null, '', targetHash);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
   useEffect(() => {
     const handleHashChange = () => {
       const rawHash = window.location.hash.replace('#', '');
+      if (rawHash.startsWith('service/')) {
+        const id = rawHash.slice('service/'.length);
+        if (SERVICES.some((s) => s.id === id)) {
+          setSelectedServiceId(id);
+          setActiveView('service-detail');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+      }
+
       const isKnownView = (VALID_VIEWS as readonly string[]).includes(rawHash);
       if (isKnownView) {
-        setActiveView(rawHash as ViewId);
+        setSelectedServiceId(null);
+        setActiveView(rawHash as BaseViewId);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else if (rawHash) {
+        setSelectedServiceId(null);
         setActiveView('services');
         setTimeout(() => {
           const el = document.getElementById(rawHash);
@@ -74,20 +116,38 @@ export default function App() {
     };
 
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handleHashChange);
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('popstate', handleHashChange);
+    };
   }, []);
+
+  const selectedService =
+    selectedServiceId !== null
+      ? (SERVICES.find((s) => s.id === selectedServiceId) ?? null)
+      : null;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#172033]">
-      <Navbar activeSection={activeView} onNavigate={navigateTo} />
+      <Navbar
+        activeSection={activeView === 'service-detail' ? 'services' : activeView}
+        onNavigate={navigateTo}
+      />
 
       <main className="flex-1">
-        <div key={activeView} className="animate-view-enter">
+        <div
+          key={`${activeView}-${selectedServiceId ?? ''}`}
+          className="animate-view-enter"
+        >
           {activeView === 'home' && (
             <>
               <HeroCarousel onNavigate={navigateTo} />
               <About />
-              <Services onNavigate={navigateTo} />
+              <Services
+                onNavigate={navigateTo}
+                onSelectService={openServiceDetail}
+              />
               <OperationalStandards />
               <Gallery />
               <WhyChooseUs />
@@ -99,9 +159,21 @@ export default function App() {
 
           {activeView === 'services' && (
             <>
-              <Services onNavigate={navigateTo} />
+              <Services
+                onNavigate={navigateTo}
+                onSelectService={openServiceDetail}
+              />
               <OperationalStandards />
             </>
+          )}
+
+          {activeView === 'service-detail' && selectedService && (
+            <ServiceDetail
+              service={selectedService}
+              onBack={() => navigateTo('services')}
+              onSelectService={openServiceDetail}
+              onNavigate={navigateTo}
+            />
           )}
 
           {activeView === 'gallery' && <Gallery />}
@@ -110,7 +182,7 @@ export default function App() {
         </div>
       </main>
 
-      <Footer onNavigate={navigateTo} />
+      <Footer onNavigate={navigateTo} onSelectService={openServiceDetail} />
       <FloatingContactButtons />
     </div>
   );

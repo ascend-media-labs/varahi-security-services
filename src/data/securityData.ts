@@ -66,6 +66,12 @@ export interface ServiceItem {
   title: string;
   category: Exclude<ServiceCategory, 'All'>;
   description: string;
+  overview: string;
+  shiftCoverage: string;
+  verificationMode: string;
+  applicableSites: string;
+  procedures: { step: string; detail: string }[];
+  highlights: string[];
   image: string;
   imagePosition?: string;
   alt: string;
@@ -90,6 +96,39 @@ export const SERVICES: ServiceItem[] = [
     category: 'Gate & Access',
     description:
       'Strict gate pass issuance, identity verification, and entry authorizations for contractors, vendors, and personnel at perimeter entry points.',
+    overview:
+      'Every main gate and secondary entry checkpoint deployed by VARAHI SECURITY SERVICES follows strict gate-pass control. No contractor, casual worker, delivery partner, or vendor enters or exits the premises without verified identity documents, authorized signatory approval, and an official numbered gate pass.',
+    shiftCoverage: '24/7 Perimeter Control',
+    verificationMode: 'Photo ID & Authorized Sign-Off',
+    applicableSites: 'Factories, Defence Units, Warehouses & Construction Sites',
+    procedures: [
+      {
+        step: 'Identity & Document Screening',
+        detail:
+          'Security personnel inspect valid government photo ID, work order, or vendor authorization letter before clearing gate access.',
+      },
+      {
+        step: 'Serial-Numbered Pass Issuance',
+        detail:
+          'Issue an official stamped gate pass recording entry time, destination block, contact person, and authorized validity duration.',
+      },
+      {
+        step: 'Tool & Kit Inspection',
+        detail:
+          'Declared contractor tools, equipment kits, and bags are checked and noted on the pass to prevent unauthorized site removal.',
+      },
+      {
+        step: 'Exit Clearance & Pass Surrender',
+        detail:
+          'On departure, guards cross-verify exit stamp signatures from the site supervisor and collect the surrendered pass for audit.',
+      },
+    ],
+    highlights: [
+      'Prevents unauthorized entry at industrial and institutional perimeters',
+      'Maintains complete shift-wise contractor & vendor headcount on premises',
+      'Protects machinery, tools, and materials via returnable/non-returnable pass separation',
+      'Ready for daily management audits and safety compliance inspections',
+    ],
     image: '/src/assets/images/service_gate_pass.jpg',
     imagePosition: 'object-center',
     alt: 'Uniformed security guard inspecting and stamping official gate pass at facility entrance checkpoint',
@@ -102,6 +141,39 @@ export const SERVICES: ServiceItem[] = [
     category: 'Gate & Access',
     description:
       'Structured visitor registration, photo ID screening, host department confirmation, and return-time tracking to ensure zero unescorted access.',
+    overview:
+      'Reception and lobby security officers serve as both the first line of access control and the welcoming face of your premises. Every guest undergoes courteous yet disciplined verification, host confirmation, and badging so your staff and sensitive zones stay protected without delaying genuine visitors.',
+    shiftCoverage: 'Office Hours & 24/7 Shift Cover',
+    verificationMode: 'Host Call Confirmation & Badge Tracking',
+    applicableSites: 'Corporate Offices, Hospitals, Colleges & Gated Communities',
+    procedures: [
+      {
+        step: 'Visitor Log Registration',
+        detail:
+          'Record visitor name, phone number, purpose of visit, organization, and verified government ID details at reception.',
+      },
+      {
+        step: 'Host Department Verification',
+        detail:
+          'Confirm appointment or walk-in authorization directly with the concerned host officer or resident before granting entry.',
+      },
+      {
+        step: 'Visible Visitor Badge Issuance',
+        detail:
+          'Issue a clearly marked visitor lanyard/badge restricting access strictly to approved floors, lobbies, or meeting rooms.',
+      },
+      {
+        step: 'Sign-Out & Return-Time Audit',
+        detail:
+          'Verify host sign-off on exit, collect the badge, and log exact departure time before opening the exit gate.',
+      },
+    ],
+    highlights: [
+      'Zero unescorted or unannounced walk-ins inside sensitive work zones',
+      'Polite, trained front-desk etiquette aligned with corporate hospitality',
+      'Instant evacuation headcount tracking during fire or emergency drills',
+      'Baggage and parcel screening prior to reception clearance',
+    ],
     image: '/src/assets/images/service_visitor_pass.jpg',
     imagePosition: 'object-center',
     alt: 'Uniformed security officer issuing visitor pass badge lanyard at corporate reception desk',
@@ -114,6 +186,39 @@ export const SERVICES: ServiceItem[] = [
     category: 'Movement & Logs',
     description:
       'Continuous shift-wise logging of employee entries, exits, duty handovers, and after-hours authorizations to maintain total workplace accountability.',
+    overview:
+      'Accurate workforce attendance and after-hours movement records are essential for HR compliance, payroll verification, and workplace security. Our trained gate guards maintain neat, tamper-free hardbound Staff Movement Registers alongside biometric or card-reader checkpoints.',
+    shiftCoverage: 'All Shifts (8 Hr / 24x7)',
+    verificationMode: 'ID Card Match & Supervisor Sign-Off',
+    applicableSites: 'Manufacturing Plants, Offices, Educational Campuses & Hotels',
+    procedures: [
+      {
+        step: 'Shift Arrival & ID Check',
+        detail:
+          'Verify employee company ID badges at shift changes and record punctual in-times in chronological sequence.',
+      },
+      {
+        step: 'Mid-Shift Exit Permission Log',
+        detail:
+          'Log any temporary mid-shift step-outs only against signed supervisor permission slips.',
+      },
+      {
+        step: 'Overtime & After-Hours Tracking',
+        detail:
+          'Maintain dedicated tracking for late-staying personnel and night-shift staff so lone workers remain accounted for.',
+      },
+      {
+        step: 'Daily Shift Handover Reconciliation',
+        detail:
+          'Incoming and outgoing guard supervisors tally active headcount and sign off register pages at every shift change.',
+      },
+    ],
+    highlights: [
+      'Eliminates unauthorized late-night access to offices and workshops',
+      'Provides transparent backup records alongside biometric attendance systems',
+      'Ensures clear emergency muster roll count during incidents',
+      'Chronological, legible physical records audited daily by field officers',
+    ],
     image: '/src/assets/images/service_staff_movement_register.jpg',
     imagePosition: 'object-center',
     alt: 'Uniformed security officer recording employee entry in hardbound staff movement register logbook',
@@ -126,6 +231,39 @@ export const SERVICES: ServiceItem[] = [
     category: 'Material & Dispatch',
     description:
       'Systematic recording of all incoming raw materials, packages, vendor consignments, and delivery invoices with stamp and gate clearances.',
+    overview:
+      'Every rupee of raw material, spare part, or courier consignment entering your premises is safeguarded at the gate through our Inward Register protocol. Security officers match physical counts and packaging seals against delivery challans and purchase orders before stamping entry clearance.',
+    shiftCoverage: '24/7 Receiving Gate Control',
+    verificationMode: 'Invoice / DC Verification & Physical Count',
+    applicableSites: 'Industries, Warehouses, Logistics Parks & Commercial Complexes',
+    procedures: [
+      {
+        step: 'Challan & Purchase Order Matching',
+        detail:
+          'Inspect vendor delivery challan, invoice number, GST details, and vehicle waybill prior to unloading clearance.',
+      },
+      {
+        step: 'Physical Quantity & Seal Verification',
+        detail:
+          'Count cartons, drums, or pallets and inspect seal integrity to catch shortages or transit damage immediately at the gate.',
+      },
+      {
+        step: 'Gate Entry Stamp & Register Entry',
+        detail:
+          'Assign sequential inward serial number, date/time stamp the invoice, and log supplier and stores department details.',
+      },
+      {
+        step: 'Stores Handover Confirmation',
+        detail:
+          'Obtain receiving signature from the authorized stores or warehouse keeper to close the inward gate cycle.',
+      },
+    ],
+    highlights: [
+      'Stops billing discrepancies and short-delivery disputes at the gate itself',
+      'Prevents contraband or unauthorized items from entering industrial sites',
+      'Maintains crystal-clear audit trail between security gate and stores team',
+      'Zero unrecorded deliveries outside official warehouse hours',
+    ],
     image: '/src/assets/images/service_inward_register.jpg',
     imagePosition: 'object-center',
     alt: 'Security officer verifying delivery challan invoice and recording incoming cargo in inward register',
@@ -138,6 +276,39 @@ export const SERVICES: ServiceItem[] = [
     category: 'Material & Dispatch',
     description:
       'Mandatory physical inspection and gate-pass clearance verification before any site machinery, tools, or outbound goods leave the facility.',
+    overview:
+      'Outbound material leakage and unverified scrap or finished-goods movement can cause severe financial loss. VARAHI SECURITY SERVICES enforces zero-exception physical inspection at loading docks and exit gates, ensuring every outbound item matches signed management gate passes.',
+    shiftCoverage: '24/7 Dispatch Gate Supervision',
+    verificationMode: '100% Physical Inspection & RGP/NRGP Check',
+    applicableSites: 'Factories, Engineering Units, Warehouses & Godowns',
+    procedures: [
+      {
+        step: 'Authorized Outward Pass Check',
+        detail:
+          'Verify original Returnable (RGP) or Non-Returnable Gate Pass (NRGP) bearing approved department signatures.',
+      },
+      {
+        step: '100% Vehicle & Cargo Inspection',
+        detail:
+          'Physically inspect outbound cartons, toolboxes, scrap loads, and vehicle cabins to confirm exact quantity match.',
+      },
+      {
+        step: 'Returnable Material Follow-Up Log',
+        detail:
+          'Flag returnable repair machinery or calibration tools with expected return dates for timely recovery tracking.',
+      },
+      {
+        step: 'Dispatch Clearance & Seal Verification',
+        detail:
+          'Log final exit time, driver signature, and container lock/seal number before raising the boom barrier.',
+      },
+    ],
+    highlights: [
+      'Prevents pilferage, unauthorized tool removal, and scrap over-loading',
+      'Strict control over returnable vs. non-returnable equipment movement',
+      'Verified exit timestamps aligned with client dispatch invoices',
+      'Trained loading-bay checks supervised by senior field officers',
+    ],
     image: '/src/assets/images/service_outward_register.jpg',
     imagePosition: 'object-center',
     alt: 'Security officer inspecting outgoing cargo and outward register at loading dock dispatch gate',
@@ -150,6 +321,39 @@ export const SERVICES: ServiceItem[] = [
     category: 'Movement & Logs',
     description:
       'Official daily occurrence book (DOB) capturing emergency alerts, security briefings, supervisor remarks, and key operational notices.',
+    overview:
+      'The Information Register (Daily Occurrence Book) serves as the legal and operational memory of every security post. From key-room handovers and management special instructions to alarm activations and night-round observations, every critical event is documented clearly and accurately.',
+    shiftCoverage: 'Continuous 24/7 Shift Log',
+    verificationMode: 'Supervisor Counter-Sign Every Shift',
+    applicableSites: 'All Commercial, Industrial, Residential & Institutional Sites',
+    procedures: [
+      {
+        step: 'Shift Takeover & Equipment Check',
+        detail:
+          'Incoming guards record status of walkie-talkies, torches, keys, CCTV screens, and locks at the start of duty.',
+      },
+      {
+        step: 'Special Instructions & Circulars',
+        detail:
+          'Log management VIP visit notices, restricted access memos, and temporary contractor schedules for all shifts to follow.',
+      },
+      {
+        step: 'Incident & Anomaly Recording',
+        detail:
+          'Document unusual perimeter activity, power outages, maintenance alerts, or safety hazards with exact timestamps.',
+      },
+      {
+        step: 'Visiting Officer Inspection Notes',
+        detail:
+          'Area supervisors inspect and sign the register during day and surprise night rounds to verify post discipline.',
+      },
+    ],
+    highlights: [
+      'Creates seamless communication across morning, evening, and night shifts',
+      'Tracks asset custody including site master keys and emergency gear',
+      'Provides verified incident timelines for management & insurance review',
+      'Reinforces guard alertness during surprise night checks',
+    ],
     image: '/src/assets/images/service_information_register.jpg',
     imagePosition: 'object-center',
     alt: 'Uniformed security supervisor writing in the official daily occurrence book and information register',
@@ -162,6 +366,39 @@ export const SERVICES: ServiceItem[] = [
     category: 'Gate & Access',
     description:
       'Detailed log of commercial and private vehicle license plates, driver credentials, odometer readings, and designated parking bay movements.',
+    overview:
+      'Uncontrolled vehicle entry creates congestion, parking disputes, and safety blind spots. Our gate guards manage boom barriers and vehicle lanes systematically—recording registration plates, driver licenses, boot/cabin checks, and company vehicle odometer readings cleanly.',
+    shiftCoverage: '24/7 Main Gate & Parking Control',
+    verificationMode: 'License, Boot & Odometer Check',
+    applicableSites: 'Logistics Yards, Corporate Parks, Apartments & Hospitals',
+    procedures: [
+      {
+        step: 'Registration & Driver Verification',
+        detail:
+          'Record full license plate number, vehicle type, driver name, and valid driving license at the entry barrier.',
+      },
+      {
+        step: 'Boot, Cabin & Undercarriage Check',
+        detail:
+          'Conduct mandatory visual trunk and cargo inspection before permitting vehicle clearance inside the compound.',
+      },
+      {
+        step: 'Company Fleet Odometer Logging',
+        detail:
+          'Note outgoing and incoming kilometer readings and fuel remarks for client pool cars and transport vans.',
+      },
+      {
+        step: 'Parking Bay & Traffic Regulation',
+        detail:
+          'Direct heavy trucks, vendor vans, and visitor cars into designated bays while keeping fire-tender lanes 100% clear.',
+      },
+    ],
+    highlights: [
+      'Keeps emergency routes and fire-fighting vehicle paths clear at all times',
+      'Accurate fuel and trip accountability for company transport vehicles',
+      'Eliminates unauthorized overnight parking inside gated compounds',
+      'Smooth peak-hour traffic marshaling at gates',
+    ],
     image: '/src/assets/images/service_vehicle_movement_register.jpg',
     imagePosition: 'object-center',
     alt: 'Security officer logging vehicle details and driver credentials at boom barrier entrance gate',
@@ -174,6 +411,39 @@ export const SERVICES: ServiceItem[] = [
     category: 'Safety & Check',
     description:
       'Scheduled patrols covering fire-fighting equipment readiness, emergency exit clearances, perimeter fence integrity, and nighttime door locks.',
+    overview:
+      'True security goes beyond standing at a gate. VARAHI SECURITY SERVICES guards conduct scheduled hourly and night-time roving safety patrols covering fire extinguishers, hydrant pressure points, electrical rooms, perimeter walls, lighting blind spots, and critical lock seals.',
+    shiftCoverage: 'Hourly Day & Night Roving Patrols',
+    verificationMode: 'Patrol Checklist & Night Round Audit',
+    applicableSites: 'Industrial Plants, Warehouses, Colleges, Hotels & Estates',
+    procedures: [
+      {
+        step: 'Perimeter Wall & Gate Lock Inspection',
+        detail:
+          'Inspect compound walls, fencing, padlocks, shutters, and emergency exits after close of business hours.',
+      },
+      {
+        step: 'Fire-Fighting & Safety Gear Audit',
+        detail:
+          'Check fire extinguisher expiry tags, hose reels, sand buckets, and ensure fire exits remain completely unobstructed.',
+      },
+      {
+        step: 'Utility, Lighting & Hazard Watch',
+        detail:
+          'Monitor generator rooms, water pump switches, fused perimeter lights, and report short-circuits or leaks immediately.',
+      },
+      {
+        step: 'Surprise Night Supervision Verification',
+        detail:
+          'Field officers conduct unannounced nighttime rounds to ensure alert patrolling and timely morning handovers.',
+      },
+    ],
+    highlights: [
+      'Early detection of fire hazards, water leaks, or open shutters after hours',
+      'Guards trained in basic fire-fighting response and emergency evacuation',
+      'Reduces theft, vandalism, and nighttime boundary breach risks',
+      'Clear daily safety audit sign-off for site facility managers',
+    ],
     image: '/src/assets/images/about_command_center_1795848133012.jpg',
     imagePosition: 'object-[75%_35%]',
     alt: 'Control room supervisor and field patrol conducting complete site safety checks',
